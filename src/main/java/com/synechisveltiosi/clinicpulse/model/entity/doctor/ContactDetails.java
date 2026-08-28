@@ -1,7 +1,7 @@
 package com.synechisveltiosi.clinicpulse.model.entity.doctor;
 
-import jakarta.persistence.Embeddable;
 import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
 import lombok.*;
 
 import java.io.Serializable;

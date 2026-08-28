@@ -24,9 +24,12 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 })
 @Import(DoctorSearchService.class)
 class DoctorSearchServiceTest {
-    @Autowired DoctorSearchService service;
-    @Autowired DoctorRepository doctorRepository;
-    @Autowired UserRepository userRepository;
+    @Autowired
+    DoctorSearchService service;
+    @Autowired
+    DoctorRepository doctorRepository;
+    @Autowired
+    UserRepository userRepository;
 
     @Test
     void searchesByPincodeWithPaginationAndMultipleSortFields() {

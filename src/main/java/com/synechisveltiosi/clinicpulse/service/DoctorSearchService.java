@@ -5,12 +5,12 @@ import com.synechisveltiosi.clinicpulse.api.home.SearchDoctorApi.SearchDoctorRes
 import com.synechisveltiosi.clinicpulse.model.entity.doctor.ContactDetails;
 import com.synechisveltiosi.clinicpulse.model.entity.doctor.Doctor;
 import com.synechisveltiosi.clinicpulse.repository.DoctorRepository;
+import jakarta.persistence.criteria.Expression;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
-import jakarta.persistence.criteria.Expression;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -37,9 +37,18 @@ public class DoctorSearchService {
 
     private final DoctorRepository doctorRepository;
 
+    private static double haversine(double lat1, double lon1, double lat2, double lon2) {
+        double latDelta = Math.toRadians(lat2 - lat1);
+        double lonDelta = Math.toRadians(lon2 - lon1);
+        double a = Math.pow(Math.sin(latDelta / 2), 2)
+                + Math.cos(Math.toRadians(lat1)) * Math.cos(Math.toRadians(lat2))
+                * Math.pow(Math.sin(lonDelta / 2), 2);
+        return EARTH_RADIUS_KM * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
     @Transactional(readOnly = true)
     public PageResponse<SearchDoctorResponse> search(Double latitude, Double longitude, String pincode,
-                                                       Double radiusKm, int page, int size, List<String> sort) {
+                                                     Double radiusKm, int page, int size, List<String> sort) {
         SearchLocation location = validate(latitude, longitude, pincode, radiusKm);
         PageRequest pageable = PageRequest.of(validatePage(page), validateSize(size), parseSort(sort));
         Page<Doctor> doctors = doctorRepository.findAll(location.specification(), pageable);
@@ -116,15 +125,6 @@ public class DoctorSearchService {
                 doctor.getSpecialization(), doctor.getYearsOfExperience(), contact == null ? null : contact.getCity(),
                 contact == null ? null : contact.getState(), contact == null ? null : contact.getPostalCode(),
                 contact == null ? null : contact.getLatitude(), contact == null ? null : contact.getLongitude(), distance);
-    }
-
-    private static double haversine(double lat1, double lon1, double lat2, double lon2) {
-        double latDelta = Math.toRadians(lat2 - lat1);
-        double lonDelta = Math.toRadians(lon2 - lon1);
-        double a = Math.pow(Math.sin(latDelta / 2), 2)
-                + Math.cos(Math.toRadians(lat1)) * Math.cos(Math.toRadians(lat2))
-                * Math.pow(Math.sin(lonDelta / 2), 2);
-        return EARTH_RADIUS_KM * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
     private record SearchLocation(Double latitude, Double longitude, String pincode, double radiusKm) {
