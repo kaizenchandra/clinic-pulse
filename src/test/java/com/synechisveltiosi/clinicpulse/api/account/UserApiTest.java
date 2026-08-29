@@ -100,6 +100,9 @@ class UserApiTest {
                 id,
                 "johndoe",
                 "john@example.com",
+                "+1-555-0100",
+                true,
+                false,
                 "John",
                 "Doe",
                 "USER",
@@ -110,6 +113,9 @@ class UserApiTest {
         assertEquals(id, userResponse.uuid());
         assertEquals("johndoe", userResponse.username());
         assertEquals("john@example.com", userResponse.email());
+        assertEquals("+1-555-0100", userResponse.mobileNumber());
+        assertTrue(userResponse.emailVerified());
+        assertFalse(userResponse.mobileVerified());
         assertEquals("John", userResponse.firstName());
         assertEquals("Doe", userResponse.lastName());
         assertEquals("USER", userResponse.role());

@@ -12,7 +12,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@DataJpaTest
+@DataJpaTest(properties = "spring.flyway.enabled=false")
 class DoctorRepositoryTest {
 
     @Autowired
@@ -33,8 +33,6 @@ class DoctorRepositoryTest {
                 .build();
 
         Doctor doctor = Doctor.builder()
-                .firstName("Sarah")
-                .lastName("Brown")
                 .specialization("Neurology")
                 .licenseNumber("NEURO-8899")
                 .yearsOfExperience(8)
@@ -72,7 +70,7 @@ class DoctorRepositoryTest {
         Doctor savedDoctor = doctorRepository.saveAndFlush(doctor);
 
         assertNotNull(savedDoctor.getUuid());
-        assertEquals("Sarah", savedDoctor.getFirstName());
+        assertEquals("Neurology", savedDoctor.getSpecialization());
         assertEquals(1, savedDoctor.getCertifications().size());
         assertEquals(1, savedDoctor.getEducations().size());
         assertEquals(1, savedDoctor.getInsuranceDetails().size());
@@ -88,16 +86,12 @@ class DoctorRepositoryTest {
     @DisplayName("Check license existence and find by specialization")
     void checkLicenseAndSpecializationQuery_successful() {
         Doctor doc1 = Doctor.builder()
-                .firstName("Alice")
-                .lastName("Walker")
                 .specialization("Pediatrics")
                 .licenseNumber("PED-1111")
                 .yearsOfExperience(5)
                 .build();
 
         Doctor doc2 = Doctor.builder()
-                .firstName("Bob")
-                .lastName("Miller")
                 .specialization("pediatrics")
                 .licenseNumber("PED-2222")
                 .yearsOfExperience(12)

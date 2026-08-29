@@ -20,6 +20,9 @@ import org.mockito.Mock;
 import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.DisabledException;
 
 import java.time.Instant;
 import java.util.List;
@@ -41,6 +44,12 @@ class UserServiceTest {
 
     @Mock
     private PasswordEncoder passwordEncoder;
+
+    @Mock
+    private AuthenticationManager authenticationManager;
+
+    @Mock
+    private JwtTokenService jwtTokenService;
 
     @InjectMocks
     private UserService userService;
@@ -84,6 +93,8 @@ class UserServiceTest {
         when(userRepository.existsByEmailIgnoreCase("john.doe@example.com")).thenReturn(false);
         when(passwordEncoder.encode("plain_password")).thenReturn("encoded_pass");
         when(userRepository.save(any(User.class))).thenReturn(sampleUser);
+        when(jwtTokenService.generateToken(sampleUser))
+                .thenReturn(new JwtTokenService.TokenDetails("token-123", Instant.now().plusSeconds(3600)));
 
         AuthResponse response = userService.register(sampleUserRegisterRequest);
 
@@ -127,7 +138,8 @@ class UserServiceTest {
     @DisplayName("login authenticates user by username and returns AuthResponse")
     void login_byUsername_success() {
         when(userRepository.findByUsernameIgnoreCase("john_doe")).thenReturn(Optional.of(sampleUser));
-        when(passwordEncoder.matches("plain_password", "encoded_pass")).thenReturn(true);
+        when(jwtTokenService.generateToken(sampleUser))
+                .thenReturn(new JwtTokenService.TokenDetails("token-123", Instant.now().plusSeconds(3600)));
 
         AuthResponse response = userService.login(sampleUserLoginRequest);
 
@@ -143,7 +155,8 @@ class UserServiceTest {
         UserLoginRequest emailLogin = new UserLoginRequest("john.doe@example.com", "plain_password");
         when(userRepository.findByUsernameIgnoreCase("john.doe@example.com")).thenReturn(Optional.empty());
         when(userRepository.findByEmailIgnoreCase("john.doe@example.com")).thenReturn(Optional.of(sampleUser));
-        when(passwordEncoder.matches("plain_password", "encoded_pass")).thenReturn(true);
+        when(jwtTokenService.generateToken(sampleUser))
+                .thenReturn(new JwtTokenService.TokenDetails("token-123", Instant.now().plusSeconds(3600)));
 
         AuthResponse response = userService.login(emailLogin);
 
@@ -154,8 +167,8 @@ class UserServiceTest {
     @Test
     @DisplayName("login throws InvalidCredentialsException when user not found")
     void login_userNotFound_throwsException() {
-        when(userRepository.findByUsernameIgnoreCase("unknown")).thenReturn(Optional.empty());
-        when(userRepository.findByEmailIgnoreCase("unknown")).thenReturn(Optional.empty());
+        when(authenticationManager.authenticate(any()))
+                .thenThrow(new BadCredentialsException("Invalid credentials"));
 
         UserLoginRequest req = new UserLoginRequest("unknown", "password");
         assertThrows(InvalidCredentialsException.class, () -> userService.login(req));
@@ -164,8 +177,8 @@ class UserServiceTest {
     @Test
     @DisplayName("login throws InvalidCredentialsException when password does not match")
     void login_wrongPassword_throwsException() {
-        when(userRepository.findByUsernameIgnoreCase("john_doe")).thenReturn(Optional.of(sampleUser));
-        when(passwordEncoder.matches("wrong_password", "encoded_pass")).thenReturn(false);
+        when(authenticationManager.authenticate(any()))
+                .thenThrow(new BadCredentialsException("Invalid credentials"));
 
         UserLoginRequest req = new UserLoginRequest("john_doe", "wrong_password");
         assertThrows(InvalidCredentialsException.class, () -> userService.login(req));
@@ -174,9 +187,8 @@ class UserServiceTest {
     @Test
     @DisplayName("login throws InvalidCredentialsException when user is disabled")
     void login_disabledUser_throwsException() {
-        sampleUser.setEnabled(false);
-        when(userRepository.findByUsernameIgnoreCase("john_doe")).thenReturn(Optional.of(sampleUser));
-        when(passwordEncoder.matches("plain_password", "encoded_pass")).thenReturn(true);
+        when(authenticationManager.authenticate(any()))
+                .thenThrow(new DisabledException("User is disabled"));
 
         assertThrows(InvalidCredentialsException.class, () -> userService.login(sampleUserLoginRequest));
     }

@@ -26,8 +26,8 @@ class DoctorApiTest {
     }
 
     @Test
-    @DisplayName("Valid DoctorDetailsRequest passes validation")
-    void validDoctorDetailsRequest_passesValidation() {
+    @DisplayName("Valid doctor request components pass validation")
+    void validDoctorRequestComponents_passValidation() {
         DoctorApi.ContactDetailsRequest contactDetails = new DoctorApi.ContactDetailsRequest(
                 "doctor.smith@example.com",
                 "+1-555-0199",
@@ -64,40 +64,24 @@ class DoctorApiTest {
                 LocalDate.of(2027, 12, 31)
         );
 
-        DoctorApi.DoctorDetailsRequest doctorDetails = new DoctorApi.DoctorDetailsRequest(
-                "John",
-                "Smith",
+        DoctorApi.DoctorRequest doctor = new DoctorApi.DoctorRequest(
                 "Cardiology",
                 "MD-LIC-789012",
                 10,
-                "Experienced cardiologist specializing in cardiovascular health.",
-                contactDetails,
-                List.of(certification),
-                List.of(education),
-                List.of(insurance)
+                "Experienced cardiologist specializing in cardiovascular health."
         );
 
-        Set<ConstraintViolation<DoctorApi.DoctorDetailsRequest>> violations = validator.validate(doctorDetails);
+        Set<ConstraintViolation<DoctorApi.DoctorRequest>> violations = validator.validate(doctor);
         assertTrue(violations.isEmpty(), "Expected no violations for valid doctor request");
-
-        assertEquals("John", doctorDetails.firstName());
-        assertEquals("Smith", doctorDetails.lastName());
-        assertEquals("Cardiology", doctorDetails.specialization());
-        assertEquals("MD-LIC-789012", doctorDetails.licenseNumber());
-        assertEquals(10, doctorDetails.yearsOfExperience());
-        assertEquals("Experienced cardiologist specializing in cardiovascular health.", doctorDetails.bio());
-        assertEquals(contactDetails, doctorDetails.contactDetails());
-        assertEquals(1, doctorDetails.certifications().size());
-        assertEquals(certification, doctorDetails.certifications().get(0));
-        assertEquals(1, doctorDetails.educations().size());
-        assertEquals(education, doctorDetails.educations().get(0));
-        assertEquals(1, doctorDetails.insuranceDetails().size());
-        assertEquals(insurance, doctorDetails.insuranceDetails().get(0));
+        assertTrue(validator.validate(contactDetails).isEmpty());
+        assertTrue(validator.validate(certification).isEmpty());
+        assertTrue(validator.validate(education).isEmpty());
+        assertTrue(validator.validate(insurance).isEmpty());
     }
 
     @Test
-    @DisplayName("Invalid DoctorDetailsRequest fails validation with expected violations")
-    void invalidDoctorDetailsRequest_failsValidation() {
+    @DisplayName("Invalid doctor request components fail validation")
+    void invalidDoctorRequestComponents_failValidation() {
         DoctorApi.ContactDetailsRequest invalidContact = new DoctorApi.ContactDetailsRequest(
                 "invalid-email-format",
                 "",
@@ -109,29 +93,22 @@ class DoctorApiTest {
                 "Emergency"
         );
 
-        DoctorApi.DoctorDetailsRequest invalidDoctor = new DoctorApi.DoctorDetailsRequest(
-                "",
-                "",
+        DoctorApi.DoctorRequest invalidDoctor = new DoctorApi.DoctorRequest(
                 "",
                 "",
                 -1,
-                null,
-                invalidContact,
-                null,
-                null,
                 null
         );
 
-        Set<ConstraintViolation<DoctorApi.DoctorDetailsRequest>> violations = validator.validate(invalidDoctor);
+        Set<ConstraintViolation<DoctorApi.DoctorRequest>> violations = validator.validate(invalidDoctor);
         assertFalse(violations.isEmpty(), "Expected validation violations");
 
-        assertTrue(violations.stream().anyMatch(v -> v.getPropertyPath().toString().equals("firstName")));
-        assertTrue(violations.stream().anyMatch(v -> v.getPropertyPath().toString().equals("lastName")));
         assertTrue(violations.stream().anyMatch(v -> v.getPropertyPath().toString().equals("specialization")));
         assertTrue(violations.stream().anyMatch(v -> v.getPropertyPath().toString().equals("licenseNumber")));
         assertTrue(violations.stream().anyMatch(v -> v.getPropertyPath().toString().equals("yearsOfExperience")));
-        assertTrue(violations.stream().anyMatch(v -> v.getPropertyPath().toString().contains("contactDetails.email")));
-        assertTrue(violations.stream().anyMatch(v -> v.getPropertyPath().toString().contains("contactDetails.phoneNumber")));
+        Set<ConstraintViolation<DoctorApi.ContactDetailsRequest>> contactViolations = validator.validate(invalidContact);
+        assertTrue(contactViolations.stream().anyMatch(v -> v.getPropertyPath().toString().equals("email")));
+        assertTrue(contactViolations.stream().anyMatch(v -> v.getPropertyPath().toString().equals("phoneNumber")));
     }
 
     @Test
@@ -183,8 +160,6 @@ class DoctorApiTest {
     @DisplayName("Valid DoctorRegistrationRequest passes validation")
     void validDoctorRegistrationRequest_passesValidation() {
         DoctorApi.DoctorRequest registrationRequest = new DoctorApi.DoctorRequest(
-                "Jane",
-                "Doe",
                 "Neurology",
                 "NEU-9988",
                 5,
@@ -193,8 +168,6 @@ class DoctorApiTest {
 
         Set<ConstraintViolation<DoctorApi.DoctorRequest>> violations = validator.validate(registrationRequest);
         assertTrue(violations.isEmpty());
-        assertEquals("Jane", registrationRequest.firstName());
-        assertEquals("Doe", registrationRequest.lastName());
         assertEquals("Neurology", registrationRequest.specialization());
         assertEquals("NEU-9988", registrationRequest.licenseNumber());
         assertEquals(5, registrationRequest.yearsOfExperience());
@@ -206,16 +179,12 @@ class DoctorApiTest {
         DoctorApi.DoctorRequest invalid = new DoctorApi.DoctorRequest(
                 "",
                 "",
-                "",
-                "",
                 -2,
                 null
         );
 
         Set<ConstraintViolation<DoctorApi.DoctorRequest>> violations = validator.validate(invalid);
         assertFalse(violations.isEmpty());
-        assertTrue(violations.stream().anyMatch(v -> v.getPropertyPath().toString().equals("firstName")));
-        assertTrue(violations.stream().anyMatch(v -> v.getPropertyPath().toString().equals("lastName")));
         assertTrue(violations.stream().anyMatch(v -> v.getPropertyPath().toString().equals("specialization")));
         assertTrue(violations.stream().anyMatch(v -> v.getPropertyPath().toString().equals("licenseNumber")));
         assertTrue(violations.stream().anyMatch(v -> v.getPropertyPath().toString().equals("yearsOfExperience")));
