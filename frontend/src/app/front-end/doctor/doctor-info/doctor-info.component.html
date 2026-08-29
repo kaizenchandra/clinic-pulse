@@ -1,0 +1,124 @@
+<section class="innerBanner">
+  <div class="innerBanner-in"><img alt="" class="img-responsive"
+                                   src="assets/front-end/images/doctor-details-banner.jpg"/></div>
+  <div class="innerBanner-caption">
+    <h1>Doctor Details</h1>
+  </div>
+</section>
+<section *ngIf="isDataAvailable" class="gray-bg doctor-details-page">
+  <div class="container clearfix">
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="blue-border-box">
+          <div class="doctor-details-top-header text-center">
+            <div class="userdp-img"><img alt="" src="{{doctorInfo?.imagePath}}"/></div>
+            <h3>Dr. {{ doctorInfo?.firstName }} {{ doctorInfo?.lastName }}</h3>
+            <span>{{ doctorInfo?.specialityName }}</span>
+            <span class="dept">
+                            <star-rating checkedcolor="gold" readonly="true" size="20px"
+                                         totalstars="5" uncheckedcolor="gray" value="{{doctorInfo?.ratings}}"></star-rating>
+                        </span>
+          </div>
+          <div class="languages-info clearfix">
+            <div class="spoken-block pull-left">
+              <p>Languages Spoken : <span>English</span></p>
+            </div>
+            <div class="number-block pull-right">
+              <p>NPI Number : <span>{{ doctorInfo?.npn }}</span></p>
+            </div>
+          </div>
+          <div class="doctor-details-info">
+            <div class="doctor-detail-content">
+              <h4><i class="fa fa-info-circle"></i>About Doctor</h4>
+              <p *ngIf="doctorInfo?.doctorInfo">{{ doctorInfo?.doctorInfo }}</p>
+            </div>
+            <div *ngIf="doctorInfo?.certification" class="doctor-detail-content">
+              <h4><i class="fa fa-certificate"></i>Board Certifications</h4>
+              <p *ngFor="let certificate of doctorInfo.certification">{{ certificate.issuingAuthority }}
+                , {{ certificate.type }}</p>
+            </div>
+            <div *ngIf="doctorInfo?.educations" class="doctor-detail-content">
+              <h4><i class="fa fa-graduation-cap"></i>Education and Training</h4>
+              <p *ngFor="let education of doctorInfo.educations">{{ education.major }} , {{ education.institution }}
+                , {{ education.degree }}</p>
+            </div>
+          </div>
+          <div class="row schedule-info clearfix">
+            <div *ngFor="let appointment of doctorInfo['appointments'] | slice: 0:1" class="col-sm-6 schedule-left">
+              <h4><i
+                class="fa fa-map-marker"></i>{{ appointment['address']['addressLine1'] }} {{ appointment['address']['addressLine2'] }}
+              </h4>
+              <div class="calendar-block">
+                <div class="owl-carousel calendar1">
+                  <div *ngFor="let date of dateArray" class="item {{date | slice: 4:7}}">
+                    <div class="blue-block arrow-left">
+                      <p class="day-info">{{ date | slice: 0:3 }}<span>{{ date | slice: 4:11 }}</span></p>
+                    </div>
+                    <div class="time-block text-center">
+                      <ul>
+                        <div *ngIf="appointment.address.isPrimary == true">
+                          <div *ngFor=" let slot of appointment.slots">
+                            <div *ngIf="(date | slice: 0:16) == slot.date">
+                              <div *ngFor="let time of slot.slot_times | slice: 0 :length">
+                                <li (click)="bookAppointment(time, doctorInfo, slot.date, '0')">
+                                  <a [style.background-color]="time.status == 'booked' ? 'red' : '' " aria-label="start time"
+                                     data-placement="top"
+                                     data-toggle="tooltip" href="javascript:void(0);"
+                                     title="{{time.status}}">{{ time.startTime }}</a>
+                                </li>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <li *ngIf="length <=3">
+                          <a (click)="showData($event, doctorInfo, date, '0')" aria-label="more"
+                             href="javascript:void(0);">More</a>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div *ngFor="let appointment of doctorInfo['appointments'] | slice: 1:2" class="col-sm-6 schedule-right">
+              <h4><i
+                class="fa fa-map-marker"></i>{{ appointment['address']['addressLine1'] }} {{ appointment['address']['addressLine2'] }}
+              </h4>
+              <div class="calendar-block">
+                <div class="owl-carousel calendar1">
+                  <div *ngFor="let date of dateArray" class="item">
+                    <div class="blue-block arrow-left">
+                      <p class="day-info">{{ date | slice: 0:3 }}<span>{{ date | slice: 4:11 }}</span></p>
+                    </div>
+                    <div class="time-block text-center">
+                      <ul>
+                        <div *ngIf="appointment.address.isPrimary != true">
+                          <div *ngFor=" let slot of appointment.slots">
+                            <div *ngIf="(date | slice: 0:16) == slot.date">
+                              <div *ngFor="let time of slot.slot_times | slice: 0 :length2">
+                                <li (click)="bookAppointment(time, doctorInfo, slot.date, '1')">
+                                  <a [style.background-color]="time.status == 'booked' ? 'red' : '' " aria-label="start time"
+                                     data-placement="top"
+                                     data-toggle="tooltip" href="javascript:void(0);"
+                                     title="{{time.status}}">{{ time.startTime }}</a>
+                                </li>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <li *ngIf="length2 <=3">
+                          <a (click)="showData($event, doctorInfo, date, '1')" aria-label="more"
+                             href="javascript:void(0);">More</a>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

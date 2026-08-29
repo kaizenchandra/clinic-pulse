@@ -1,0 +1,35 @@
+<section>
+  <div class="testimonials-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-sm-12">
+          <div class="heading-block">
+            <h6>Testimonials</h6>
+            <h2>Our Happy Clients Says <br/> About Us.</h2>
+          </div>
+          <div class="testimonials">
+            <div class="testimonial-slider">
+              <div class="owl-carousel owl-theme">
+                <div *ngFor="let item of items;let i = index" class="item">
+                  <div class="service-box text-center">
+                    <div class="services-block">
+                      <div class="service-icon">
+                      </div>
+                      <div class="service-content">
+                        <p>{{ item.data }}</p>
+                        <span>- {{ item.name }}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonials-img">
+            <img alt="" src="assets/front-end/images/testimonials-img.png"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

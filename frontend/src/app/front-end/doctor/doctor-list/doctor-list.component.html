@@ -1,0 +1,699 @@
+<section>
+  <div class="find-a-care margin-btm clearfix">
+    <div class="search-block">
+      <h3>Find A Care Giver</h3>
+      <form (ngSubmit)="onSearch()" [formGroup]="searchForm">
+        <div class="form-group">
+          <div class="row">
+            <div class="col-sm-5">
+              <div class="input-box">
+                <input formControlName="field1" id="specialities" placeholder="Specialities, Doctors etc" type="text">
+              </div>
+              <div *ngIf="submitted && searchForm.controls.field1.errors" class="error">
+                <div *ngIf="submitted && searchForm.controls.field1.errors.pattern">
+                  Please do not enter special characters and spaces.
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-3">
+              <div class="input-box">
+                <input formControlName="field2" id="zipcode" placeholder="Enter Postal Code" type="text">
+              </div>
+            </div>
+            <div class="col-sm-4">
+              <div class="input-box">
+                <div class="select-style">
+                  <select class="form-control select" formControlName="field3" id="insurance">
+                    <option selected="selected" value="">Insurance Carrier and Plan</option>
+                    <option *ngFor="let insurance of insurances" [value]="insurance.id">{{ insurance.name }}</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- <div class="row">
+              <div class="col-sm-12">
+                  <div class="advance-block">
+                      <button class="" type="button" data-toggle="collapse" data-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+                          <i class="fa fa-plus" aria-hidden="true"></i> Advance Search
+                      </button>
+                      <div class="filter-info collapse" id="collapseExample">
+                          <div class="row">
+                          <div class="col-sm-3">
+                              <div class="input-box">
+                                  <input type="text" placeholder="Illness">
+                              </div>
+                          </div>
+                          <div class="col-sm-3">
+                              <div class="input-box">
+                                  <input type="text" placeholder="Availability">
+                              </div>
+                          </div>
+                          <div class="col-sm-3">
+                              <div class="input-box">
+                                  <input type="text" placeholder="More Filters">
+                              </div>
+                          </div>
+                          <div class="col-sm-3">
+                              <div class="input-box">
+                                  <div class="select-style">
+                          <select id="select-visitors18" class="selectbox-design">
+                              <option>Insurance Carrier and Plan</option>
+                          </select>
+                      </div>
+                              </div>
+                          </div>
+                      </div>
+                      </div>
+                  </div>
+              </div>
+          </div> -->
+        </div>
+        <div class="searchbtn-block text-center">
+          <button class="default-btn search-btn" type="submit"><i class="fa fa-search"></i>Search</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="about-us-section">
+    <div class="doctor-map">
+      <agm-map [zoom]="zoom">
+        <div *ngFor="let marker of doctorList">
+          <agm-marker [latitude]="marker.address?.latitude" [longitude]="marker.address?.longitude">
+            <agm-info-window [isOpen]="isOpen" class="marker-block">
+              <div class="flexMapRow flexRow">
+                <div class="flexMapCol flexCol">
+                  <div class="userMapimg-box">
+                    <img alt="" class="img-circle" src="{{marker.doctorDto.imagePath}}">
+                  </div>
+                </div>
+                <div class="flexMapCol flexCol">
+                  <h6>Dr. {{ marker.doctorDto.firstName }} {{ marker.doctorDto.lastName }}</h6>
+                  <span class="deptMap">{{ marker.speciality }}</span>
+                  <div *ngIf="marker.address != null" class="addressMap"><i
+                    class="fa fa-map-marker"></i> {{ marker.address.addressLineOne }}, {{ marker.address.zipcode }}
+                  </div>
+                  <p *ngIf="marker.address != null">{{ marker.address.addressLineTwo }}</p>
+                </div>
+              </div>
+            </agm-info-window>
+          </agm-marker>
+        </div>
+      </agm-map>
+    </div>
+    <div class="doctor-list-wrp list-for-desktop-view">
+      <div class="list-block">
+        <div *ngFor="let doctor of doctorList; let i = index" class="flexRow" id="{{doctor.doctorDto.doctorId}}">
+          <div class="flexCol col-1">
+            <div class="userimg-box">
+              <img alt="" class="img-circle" src="{{doctor.doctorDto.imagePath}}">
+              <div (click)="doctorDetail(doctor)" class="info-circle" data-target="#exampleModal" data-toggle="modal"><a
+                aria-label="doctor info" href="javascript:void(0);"><i class="fa fa-info"></i></a></div>
+            </div>
+          </div>
+          <div class="flexCol col-2">
+            <h6>Dr. {{ doctor.doctorDto.firstName }} {{ doctor.doctorDto.lastName }}<span
+              *ngIf="doctor.distance">{{ doctor.distance | number : '.2-2' }} mile</span></h6>
+            <span class="dept">{{ doctor.speciality }}</span>
+            <span class="dept">
+                            <star-rating checkedcolor="gold" readonly="true" size="20px"
+                                         totalstars="5" uncheckedcolor="gray" value="{{doctor.ratings}}"></star-rating>
+                        </span>
+            <div *ngIf="doctor.address != null" class="address"><i
+              class="fa fa-map-marker"></i> {{ doctor.address.addressLineOne }}, {{ doctor.address.zipcode }}
+            </div>
+            <p *ngIf="doctor.address != null">{{ doctor.address.addressLineTwo }}</p>
+          </div>
+        </div>
+        <div *ngIf="doctorList.length == 0" class="flexRow">
+          <div class="flexCol">
+            <h4 style="text-align: center;">No Doctors Available</h4>
+          </div>
+        </div>
+        <app-spinner></app-spinner>
+      </div>
+      <div class="calendar-block">
+        <div class="owl-carousel calendar3">
+          <div *ngFor="let date of dateArray" class="item">
+            <div class="blue-block arrow-left">
+              <p class="day-info">{{ date | slice: 0:3 }}<span>{{ date | slice: 4:11 }}</span></p>
+            </div>
+            <div class="time-block text-center">
+              <div *ngFor="let doctor of doctorList; let y = index"
+                   class="{{'increase'+(date | slice: 5:7)}} {{'increase'+doctor.doctorDto.doctorId}}">
+                <app-doctor-time [date]="date" [doctorTime]="doctor" [index]="i"></app-doctor-time>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- <div class="load-more-btn text-center" *ngIf="doctorList.length != 0">
+        <a href="javascript:void(0);" class="btn btn-blue">Load More</a>
+    </div> -->
+    <!-- <div class="list-for-mobile-view">
+        <div class="doctor-list-wrp">
+            <div class="list_info">
+                <div class="list-block clearfix">
+                    <div class="col-sm-6 doctor-list-left">
+                        <div class="flexRow">
+                            <div class="flexCol col-1">
+                                <div class="userimg-box"><img src="images/user6.jpg" alt="" class="img-circle">
+                                    <div class="info-circle"> <a href="javascript:void(0);"><i class="fa fa-info"></i></a> </div>
+                                </div>
+                            </div>
+                            <div class="flexCol col-2">
+                                <h6>Dr. Jason Roy <span>13mi</span></h6>
+                                <span class="dept">Neurology</span>
+                                <div class="address"><i class="fa fa-map-marker"></i> 18 Lantern St. Chester, PA 19013</div>
+                                <p>In - Network Insurances : BCBS, Aetna, ect...</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 doctor-list-right">
+                        <div class="calendar-block">
+                            <div class="owl-carousel calendar3">
+                                <div class="item">
+                                    <div class="blue-block arrow-left">
+                                        <p class="day-info">Sun<span>May 5</span></p>
+                                    </div>
+                                    <div class="time-block text-center">
+                                        <ul>
+                                            <li><a href="javascript:void(0);">8:45 am</a></li>
+                                            <li><a href="javascript:void(0);">9:00 am</a></li>
+                                            <li><a href="javascript:void(0);">9:15 am</a></li>
+                                            <li><a href="javascript:void(0);">More</a> </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <div class="blue-block">
+                                        <p class="day-info">Mon<span>May 6</span></p>
+                                    </div>
+                                    <div class="time-block text-center">
+                                        <ul>
+                                            <li><a href="javascript:void(0);">8:45 am</a></li>
+                                            <li><a href="javascript:void(0);">8:15 am</a></li>
+                                            <li><a href="#">8:30 am</a></li>
+                                            <li><a href="javascript:void(0);" data-toggle="modal" data-target="#exampleModal">More</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <div class="blue-block">
+                                        <p class="day-info">Tue<span>May 7</span></p>
+                                    </div>
+                                    <div class="time-block text-center">
+                                        <ul>
+                                            <li><a href="javascript:void(0);">8:45 am</a></li>
+                                            <li><a href="javascript:void(0);">8:15 am</a></li>
+                                            <li><a href="javascript:void(0);">8:30 am</a></li>
+                                            <li><a href="javascript:void(0);">More</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <div class="blue-block">
+                                        <p class="day-info">Wed<span>May 7</span></p>
+                                    </div>
+                                    <div class="time-block text-center">
+                                        <ul>
+                                            <li><a href="javascript:void(0);">8:45 am</a></li>
+                                            <li><a href="javascript:void(0);">8:15 am</a></li>
+                                            <li><a href="javascript:void(0);">8:30 am</a></li>
+                                            <li><a href="javascript:void(0);">More</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <div class="blue-block">
+                                        <p class="day-info">Thu<span>May 7</span></p>
+                                    </div>
+                                    <div class="time-block text-center">
+                                        <ul>
+                                            <li><a href="javascript:void(0);">8:45 am</a></li>
+                                            <li><a href="javascript:void(0);">8:15 am</a></li>
+                                            <li><a href="javascript:void(0);">8:30 am</a></li>
+                                            <li><a href="javascript:void(0);">More</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <div class="blue-block">
+                                        <p class="day-info">Fir<span>May 7</span></p>
+                                    </div>
+                                    <div class="time-block text-center">
+                                        <ul>
+                                            <li><a href="javascript:void(0);">8:45 am</a></li>
+                                            <li><a href="javascript:void(0);">8:15 am</a></li>
+                                            <li><a href="javascript:void(0);">8:30 am</a></li>
+                                            <li><a href="javascript:void(0);">More</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <div class="blue-block">
+                                        <p class="day-info">Sat<span>May 7</span></p>
+                                    </div>
+                                    <div class="time-block text-center">
+                                        <ul>
+                                            <li><a href="javascript:void(0);">8:45 am</a></li>
+                                            <li><a href="javascript:void(0);">8:15 am</a></li>
+                                            <li><a href="javascript:void(0);">8:30 am</a></li>
+                                            <li><a href="javascript:void(0);">More</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="list-block clearfix">
+                    <div class="col-sm-6 doctor-list-left">
+                        <div class="flexRow">
+                            <div class="flexCol col-1">
+                                <div class="userimg-box"><img src="images/user6.jpg" alt="" class="img-circle">
+                                    <div class="info-circle"> <a href="javascript:void(0);"><i class="fa fa-info"></i></a> </div>
+                                </div>
+                            </div>
+                            <div class="flexCol col-2">
+                                <h6>Dr. Jason Roy <span>13mi</span></h6>
+                                <span class="dept">Neurology</span>
+                                <div class="address"><i class="fa fa-map-marker"></i> 18 Lantern St. Chester, PA 19013</div>
+                                <p>In - Network Insurances : BCBS, Aetna, ect...</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 doctor-list-right">
+                        <div class="calendar-block">
+                            <div class="owl-carousel calendar3">
+                                <div class="item">
+                                    <div class="blue-block arrow-left">
+                                        <p class="day-info">Sun<span>May 5</span></p>
+                                    </div>
+                                    <div class="time-block text-center">
+                                        <ul>
+                                            <li><a href="javascript:void(0);">8:45 am</a></li>
+                                            <li><a href="javascript:void(0);">9:00 am</a></li>
+                                            <li><a href="javascript:void(0);">9:15 am</a></li>
+                                            <li><a href="javascript:void(0);">More</a> </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <div class="blue-block">
+                                        <p class="day-info">Mon<span>May 6</span></p>
+                                    </div>
+                                    <div class="time-block text-center">
+                                        <ul>
+                                            <li><a href="javascript:void(0);">8:45 am</a></li>
+                                            <li><a href="javascript:void(0);">8:15 am</a></li>
+                                            <li><a href="#">8:30 am</a></li>
+                                            <li><a href="javascript:void(0);" data-toggle="modal" data-target="#exampleModal">More</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <div class="blue-block">
+                                        <p class="day-info">Tue<span>May 7</span></p>
+                                    </div>
+                                    <div class="time-block text-center">
+                                        <ul>
+                                            <li><a href="javascript:void(0);">8:45 am</a></li>
+                                            <li><a href="javascript:void(0);">8:15 am</a></li>
+                                            <li><a href="javascript:void(0);">8:30 am</a></li>
+                                            <li><a href="javascript:void(0);">More</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <div class="blue-block">
+                                        <p class="day-info">Wed<span>May 7</span></p>
+                                    </div>
+                                    <div class="time-block text-center">
+                                        <ul>
+                                            <li><a href="javascript:void(0);">8:45 am</a></li>
+                                            <li><a href="javascript:void(0);">8:15 am</a></li>
+                                            <li><a href="javascript:void(0);">8:30 am</a></li>
+                                            <li><a href="javascript:void(0);">More</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <div class="blue-block">
+                                        <p class="day-info">Thu<span>May 7</span></p>
+                                    </div>
+                                    <div class="time-block text-center">
+                                        <ul>
+                                            <li><a href="javascript:void(0);">8:45 am</a></li>
+                                            <li><a href="javascript:void(0);">8:15 am</a></li>
+                                            <li><a href="javascript:void(0);">8:30 am</a></li>
+                                            <li><a href="javascript:void(0);">More</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <div class="blue-block">
+                                        <p class="day-info">Fir<span>May 7</span></p>
+                                    </div>
+                                    <div class="time-block text-center">
+                                        <ul>
+                                            <li><a href="javascript:void(0);">8:45 am</a></li>
+                                            <li><a href="javascript:void(0);">8:15 am</a></li>
+                                            <li><a href="javascript:void(0);">8:30 am</a></li>
+                                            <li><a href="javascript:void(0);">More</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <div class="blue-block">
+                                        <p class="day-info">Sat<span>May 7</span></p>
+                                    </div>
+                                    <div class="time-block text-center">
+                                        <ul>
+                                            <li><a href="javascript:void(0);">8:45 am</a></li>
+                                            <li><a href="javascript:void(0);">8:15 am</a></li>
+                                            <li><a href="javascript:void(0);">8:30 am</a></li>
+                                            <li><a href="javascript:void(0);">More</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="list-block clearfix">
+                    <div class="col-sm-6 doctor-list-left">
+                        <div class="flexRow">
+                            <div class="flexCol col-1">
+                                <div class="userimg-box"><img src="images/user6.jpg" alt="" class="img-circle">
+                                    <div class="info-circle"> <a href="javascript:void(0);"><i class="fa fa-info"></i></a> </div>
+                                </div>
+                            </div>
+                            <div class="flexCol col-2">
+                                <h6>Dr. Jason Roy <span>13mi</span></h6>
+                                <span class="dept">Neurology</span>
+                                <div class="address"><i class="fa fa-map-marker"></i> 18 Lantern St. Chester, PA 19013</div>
+                                <p>In - Network Insurances : BCBS, Aetna, ect...</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 doctor-list-right">
+                        <div class="calendar-block">
+                            <div class="owl-carousel calendar3">
+                                <div class="item">
+                                    <div class="blue-block arrow-left">
+                                        <p class="day-info">Sun<span>May 5</span></p>
+                                    </div>
+                                    <div class="time-block text-center">
+                                        <ul>
+                                            <li><a href="javascript:void(0);">8:45 am</a></li>
+                                            <li><a href="javascript:void(0);">9:00 am</a></li>
+                                            <li><a href="javascript:void(0);">9:15 am</a></li>
+                                            <li><a href="javascript:void(0);">More</a> </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <div class="blue-block">
+                                        <p class="day-info">Mon<span>May 6</span></p>
+                                    </div>
+                                    <div class="time-block text-center">
+                                        <ul>
+                                            <li><a href="javascript:void(0);">8:45 am</a></li>
+                                            <li><a href="javascript:void(0);">8:15 am</a></li>
+                                            <li><a href="#">8:30 am</a></li>
+                                            <li><a href="javascript:void(0);" data-toggle="modal" data-target="#exampleModal">More</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <div class="blue-block">
+                                        <p class="day-info">Tue<span>May 7</span></p>
+                                    </div>
+                                    <div class="time-block text-center">
+                                        <ul>
+                                            <li><a href="javascript:void(0);">8:45 am</a></li>
+                                            <li><a href="javascript:void(0);">8:15 am</a></li>
+                                            <li><a href="javascript:void(0);">8:30 am</a></li>
+                                            <li><a href="javascript:void(0);">More</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <div class="blue-block">
+                                        <p class="day-info">Wed<span>May 7</span></p>
+                                    </div>
+                                    <div class="time-block text-center">
+                                        <ul>
+                                            <li><a href="javascript:void(0);">8:45 am</a></li>
+                                            <li><a href="javascript:void(0);">8:15 am</a></li>
+                                            <li><a href="javascript:void(0);">8:30 am</a></li>
+                                            <li><a href="javascript:void(0);">More</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <div class="blue-block">
+                                        <p class="day-info">Thu<span>May 7</span></p>
+                                    </div>
+                                    <div class="time-block text-center">
+                                        <ul>
+                                            <li><a href="javascript:void(0);">8:45 am</a></li>
+                                            <li><a href="javascript:void(0);">8:15 am</a></li>
+                                            <li><a href="javascript:void(0);">8:30 am</a></li>
+                                            <li><a href="javascript:void(0);">More</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <div class="blue-block">
+                                        <p class="day-info">Fir<span>May 7</span></p>
+                                    </div>
+                                    <div class="time-block text-center">
+                                        <ul>
+                                            <li><a href="javascript:void(0);">8:45 am</a></li>
+                                            <li><a href="javascript:void(0);">8:15 am</a></li>
+                                            <li><a href="javascript:void(0);">8:30 am</a></li>
+                                            <li><a href="javascript:void(0);">More</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <div class="blue-block">
+                                        <p class="day-info">Sat<span>May 7</span></p>
+                                    </div>
+                                    <div class="time-block text-center">
+                                        <ul>
+                                            <li><a href="javascript:void(0);">8:45 am</a></li>
+                                            <li><a href="javascript:void(0);">8:15 am</a></li>
+                                            <li><a href="javascript:void(0);">8:30 am</a></li>
+                                            <li><a href="javascript:void(0);">More</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="list-block clearfix">
+                    <div class="col-sm-6 doctor-list-left">
+                        <div class="flexRow">
+                            <div class="flexCol col-1">
+                                <div class="userimg-box"><img src="images/user6.jpg" alt="" class="img-circle">
+                                    <div class="info-circle"> <a href="javascript:void(0);"><i class="fa fa-info"></i></a> </div>
+                                </div>
+                            </div>
+                            <div class="flexCol col-2">
+                                <h6>Dr. Jason Roy <span>13mi</span></h6>
+                                <span class="dept">Neurology</span>
+                                <div class="address"><i class="fa fa-map-marker"></i> 18 Lantern St. Chester, PA 19013</div>
+                                <p>In - Network Insurances : BCBS, Aetna, ect...</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 doctor-list-right">
+                        <div class="calendar-block">
+                            <div class="owl-carousel calendar3">
+                                <div class="item">
+                                    <div class="blue-block arrow-left">
+                                        <p class="day-info">Sun<span>May 5</span></p>
+                                    </div>
+                                    <div class="time-block text-center">
+                                        <ul>
+                                            <li><a href="javascript:void(0);">8:45 am</a></li>
+                                            <li><a href="javascript:void(0);">9:00 am</a></li>
+                                            <li><a href="javascript:void(0);">9:15 am</a></li>
+                                            <li><a href="javascript:void(0);">More</a> </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <div class="blue-block">
+                                        <p class="day-info">Mon<span>May 6</span></p>
+                                    </div>
+                                    <div class="time-block text-center">
+                                        <ul>
+                                            <li><a href="javascript:void(0);">8:45 am</a></li>
+                                            <li><a href="javascript:void(0);">8:15 am</a></li>
+                                            <li><a href="#">8:30 am</a></li>
+                                            <li><a href="javascript:void(0);" data-toggle="modal" data-target="#exampleModal">More</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <div class="blue-block">
+                                        <p class="day-info">Tue<span>May 7</span></p>
+                                    </div>
+                                    <div class="time-block text-center">
+                                        <ul>
+                                            <li><a href="javascript:void(0);">8:45 am</a></li>
+                                            <li><a href="javascript:void(0);">8:15 am</a></li>
+                                            <li><a href="javascript:void(0);">8:30 am</a></li>
+                                            <li><a href="javascript:void(0);">More</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <div class="blue-block">
+                                        <p class="day-info">Wed<span>May 7</span></p>
+                                    </div>
+                                    <div class="time-block text-center">
+                                        <ul>
+                                            <li><a href="javascript:void(0);">8:45 am</a></li>
+                                            <li><a href="javascript:void(0);">8:15 am</a></li>
+                                            <li><a href="javascript:void(0);">8:30 am</a></li>
+                                            <li><a href="javascript:void(0);">More</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <div class="blue-block">
+                                        <p class="day-info">Thu<span>May 7</span></p>
+                                    </div>
+                                    <div class="time-block text-center">
+                                        <ul>
+                                            <li><a href="javascript:void(0);">8:45 am</a></li>
+                                            <li><a href="javascript:void(0);">8:15 am</a></li>
+                                            <li><a href="javascript:void(0);">8:30 am</a></li>
+                                            <li><a href="javascript:void(0);">More</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <div class="blue-block">
+                                        <p class="day-info">Fir<span>May 7</span></p>
+                                    </div>
+                                    <div class="time-block text-center">
+                                        <ul>
+                                            <li><a href="javascript:void(0);">8:45 am</a></li>
+                                            <li><a href="javascript:void(0);">8:15 am</a></li>
+                                            <li><a href="javascript:void(0);">8:30 am</a></li>
+                                            <li><a href="javascript:void(0);">More</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <div class="blue-block">
+                                        <p class="day-info">Sat<span>May 7</span></p>
+                                    </div>
+                                    <div class="time-block text-center">
+                                        <ul>
+                                            <li><a href="javascript:void(0);">8:45 am</a></li>
+                                            <li><a href="javascript:void(0);">8:15 am</a></li>
+                                            <li><a href="javascript:void(0);">8:30 am</a></li>
+                                            <li><a href="javascript:void(0);">More</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="load-more-btn text-center">
+                <a href="javascript:void(0);" class="btn btn-blue">Load More</a>
+            </div>
+        </div>
+    </div> -->
+  </div>
+</section>
+
+<div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" id="exampleModal" role="dialog"
+     tabindex="-1">
+  <div class="modal-dialog modal-lg doctor-details-popup" role="document">
+    <div class="modal-content">
+      <div *ngIf="doctor" class="modal-header">
+        <button aria-label="Close" class="close" data-dismiss="modal" type="button"><span aria-hidden="true" name=""><i
+          class="fa fa-times"></i></span></button>
+        <div class="doctor-details-top-header text-center">
+          <div class="userdp-img"><img alt="" src="{{doctor.doctorDto.imagePath}}"></div>
+          <h3>Dr. {{ doctor.doctorDto.firstName }} {{ doctor.doctorDto.lastName }}</h3>
+          <span class="dept">
+            <star-rating checkedcolor="gold" readonly="true" size="20px" totalstars="5" uncheckedcolor="gray"
+                         value="{{doctor.ratings}}"></star-rating>
+          </span>
+        </div>
+        <div class="languages-info clearfix">
+          <div class="spoken-block pull-left">
+            <p>Languages Spoken : <span>English</span></p>
+          </div>
+          <div class="number-block pull-right">
+            <p>NPI Number : <span>{{ doctor.doctorDto.npn }}</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-body clearfix">
+        <div class="about-doctor-info text-center">
+          <h4><i class="fa fa-info-circle"></i>About Doctor</h4>
+          <p>{{ doctor?.doctorDto.doctorInfo }}<a (click)="doctorInfo(doctor)" data-dismiss="modal"
+                                                  href="javascript:void(0);"> More</a></p>
+        </div>
+        <div class="col-sm-12 schedule-left text-center">
+          <h4 *ngIf="doctor && doctor.address !=null"><i
+            class="fa fa-map-marker"></i>{{ doctor.address.addressLineOne }}</h4>
+          <div class="calendar-block">
+            <div class="owl-carousel calendar1">
+              <div *ngFor="let date of dateArray" class="item">
+                <div class="blue-block arrow-left">
+                  <p class="day-info">{{ date | slice: 0:3 }}<span>{{ date | slice: 4:11 }}</span></p>
+                </div>
+                <div *ngIf="doctor?.address != null" class="time-block text-center">
+                  <div class="{{date | slice: 0:3}}">
+                    <ul>
+                      <div *ngFor="let appointment of doctor?.appointments">
+                        <div *ngIf="appointment.address.isPrimary == true">
+                          <div *ngFor=" let slot of appointment.slots">
+                            <div *ngIf="(date | slice: 0:16) == slot.date">
+                              <div *ngFor="let time of slot.slot_times | slice: 0 :length">
+                                <li (click)="bookAppointment(time, doctor, slot.date)">
+                                  <a [style.background-color]="time.status == 'booked' ? 'red' : '' " aria-label="start time"
+                                     data-placement="top"
+                                     data-toggle="tooltip" href="javascript:void(0);"
+                                     title="{{time.status}}">{{ time.startTime }}</a>
+                                </li>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <li *ngIf="length <=3">
+                        <a (click)="showData($event, doctor, date)" aria-label="more"
+                           href="javascript:void(0);">More</a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="more-btn-wrp">
+              <div *ngIf="doctor?.address == null" class="row">No appointments available</div>
+              <input (click)="doctorInfo(doctor)" class="btn btn-blue more-btn" data-dismiss="modal" type="submit"
+                     value="More">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

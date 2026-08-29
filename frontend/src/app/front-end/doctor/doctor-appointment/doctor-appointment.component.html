@@ -1,0 +1,229 @@
+<section class="innerBanner">
+  <div class="innerBanner-in"><img alt="" class="img-responsive" src="assets/front-end/images/welcome-back-banner.jpg"/>
+  </div>
+  <div class="innerBanner-caption">
+    <h1>Welcome Back !</h1>
+  </div>
+</section>
+<div class='app-calendar'>
+  <div class="row">
+    <div class="col-sm-12">
+      <h4>Availability</h4>
+      <div class="form-group">
+        <label>Select Office</label>
+        <div class="form-group">
+          <select (change)="getAppointment($event)" class="form-control select">
+            <option selected="selected" value="">Select Address</option>
+            <option *ngFor="let address of authService.doctorDetails['addresses']"
+                    [value]="address.addressId">{{ address.addressLineOne }} {{ address.addressLineTwo }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <ng-fullcalendar #fullcalendar
+                     (eventClick)="eventClick($event)"
+                     [eventsModel]="calendarEvents"
+                     [options]="options">
+    </ng-fullcalendar>
+  </div>
+  <!-- <full-calendar
+      #calendar
+      defaultView="dayGridMonth"
+      [header]="{ left: 'prev,next today custom', center: 'title', right: 'dayGridMonth,timeGridWeek,timeGridDay,listWeek' }"
+      [plugins]="calendarPlugins"
+      [editable]="false"
+      [weekends]="calendarWeekends"
+      (dateClick)="handleDateClick($event)"
+      (eventClick)="eventClick($event)"
+      [events]="calendarEvents"
+      [eventLimit]="5">
+  </full-calendar> -->
+</div>
+<div aria-labelledby="myLargeModalLabel" class="modal fade bs-example-modal-lg" id="appointmentModal" role="dialog"
+     tabindex="-1">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content appointment-popup">
+      <div class="modal-header">
+        <h6>Appointment</h6>
+        <button aria-label="Close" class="close" data-dismiss="modal" type="button"><span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="bookedDetailForm">
+          <div class="row">
+            <div class="col-sm-12">
+              <div class="form-group">
+                <label>Patient Name </label>
+                <input [readonly]="true" formControlName="patientName" type="text">
+              </div>
+            </div>
+            <div class="col-sm-12">
+              <div class="form-group">
+                <label>Insurance Plan </label>
+                <input [readonly]="true" formControlName="insurancePlan" type="text">
+              </div>
+            </div>
+            <div class="col-sm-12">
+              <div class="form-group">
+                <label>Reason </label>
+                <input [readonly]="true" formControlName="reason" type="text">
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <label>Start Date</label>
+              <div class="form-group">
+                <div class="row">
+                  <div class="col-sm-6 custom-m20">
+                    <input formControlName="date" placeholder="dd-mm-yyyy" type="text">
+                    <div *ngIf="bookedDetailForm.controls.date.errors" class="error">
+                      <div *ngIf="bookedDetailForm.controls.date.errors.required">
+                        Please enter date.
+                      </div>
+                      <div
+                        *ngIf="!bookedDetailForm.controls.date.errors.required && bookedDetailForm.controls.date.hasError('whitespace')">
+                        Please enter date.
+                      </div>
+                      <div *ngIf="bookedDetailForm.controls.date.errors.pattern">
+                        Date must be in format dd-mm-yyyy.
+                      </div>
+                      <div
+                        *ngIf="!bookedDetailForm.controls.date.errors.required && bookedDetailForm.controls.date.hasError('yearError')">
+                        Year must be equal to current year.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <label>Start Time</label>
+              <div class="form-group">
+                <div class="row">
+                  <div class="col-sm-6">
+                    <input formControlName="startTime" placeholder="Start time" type="text">
+                    <div *ngIf="bookedDetailForm.controls.startTime.errors" class="error">
+                      <div *ngIf="bookedDetailForm.controls.startTime.errors.required">
+                        Please enter start time.
+                      </div>
+                      <div
+                        *ngIf="!bookedDetailForm.controls.startTime.errors.required && bookedDetailForm.controls.startTime.hasError('whitespace')">
+                        Please enter start time.
+                      </div>
+                      <div *ngIf="bookedDetailForm.controls.startTime.errors.pattern">
+                        Start time must be in format HH:MM AM/PM.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-12 text-center">
+              <div class="form-group btn_block">
+                <a (click)="updateBookedAppointment()" class="btn btn-white btn-150"
+                   href="javascript:void(0);">Update</a>
+                <a (click)="deleteBookedAppointment()" class="btn btn-white btn-150 delete-btn"
+                   href="javascript:void(0);">Delete</a>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" id="delete" role="dialog" tabindex="-1">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Delete Availability</h5>
+        <button aria-label="Close" class="close" data-dismiss="modal" type="button">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure, you want to delete the availability?</p>
+      </div>
+      <div class="modal-footer">
+        <button (click)="deleteAvailability()" class="btn btn-primary" data-dismiss="modal" id="delete"
+                type="button">Delete
+        </button>
+        <button class="btn btn-secondary" data-dismiss="modal" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div aria-labelledby="myLargeModalLabel" class="modal fade bs-example-modal-lg" id="eventModal" role="dialog"
+     tabindex="-1">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content appointment-popup">
+      <div class="modal-header">
+        <h6>Add Event</h6>
+        <button aria-label="Close" class="close" data-dismiss="modal" type="button"><span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="bookedDetailForm">
+          <div class="row">
+            <div class="col-sm-12">
+              <div class="form-group">
+                <label>Event Title </label>
+                <input formControlName="patientName" type="text">
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <label>Start Date</label>
+              <div class="form-group">
+                <div class="row">
+                  <div class="col-sm-6 custom-m20">
+                    <input formControlName="date" placeholder="10/1/2016" type="text">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <label>Start Date</label>
+              <div class="form-group">
+                <div class="row">
+                  <div class="col-sm-6 custom-m20">
+                    <input formControlName="date" placeholder="10/1/2016" type="text">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <label>Start Time</label>
+              <div class="form-group">
+                <div class="row">
+                  <div class="col-sm-6">
+                    <input formControlName="startTime" placeholder="9:00 AM" type="text">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <label>End Time</label>
+              <div class="form-group">
+                <div class="row">
+                  <div class="col-sm-6">
+                    <input formControlName="startTime" placeholder="9:00 AM" type="text">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-12 text-center">
+              <div class="form-group btn_block">
+                <a (click)="updateBookedAppointment()" class="btn btn-white btn-150"
+                   href="javascript:void(0);">Update</a>
+                <a (click)="deleteBookedAppointment()" class="btn btn-white btn-150 delete-btn"
+                   href="javascript:void(0);">Delete</a>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

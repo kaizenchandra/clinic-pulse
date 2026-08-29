@@ -1,0 +1,241 @@
+<app-appointment-banner-section></app-appointment-banner-section>
+<section class="gray-bg account-sec">
+  <div class="container clearfix">
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="blue-border-box">
+          <div class="book-an-appointment">
+            <div class="row">
+              <div class="col-sm-12">
+                <div class="patient-medical-info edit-review clearfix">
+                  <h4>Dr. {{ doctorFirstName }} {{ doctorLastName }} </h4>
+                  <p>{{ date }} {{ time }}</p>
+                  <p>{{ addressOne }} {{ addressTwo }}</p>
+                </div>
+              </div>
+            </div>
+            <!-- <div class="row">
+                <div class="col-sm-12">
+                    <label>Existing User?<a href="javascript:void(0);">Login</a></label>
+                </div>
+            </div> -->
+            <div class="social-login-info">
+              <a (click)="socialSignIn('facebook')" class="btn btn-blue social-btn bule" href="javascript:void(0);"><i
+                aria-hidden="true" class="fa fa-facebook"></i> Sign in with facebook</a>
+              <a (click)="socialSignIn('google')" class="btn btn-blue social-btn red" href="javascript:void(0);"><i
+                aria-hidden="true" class="fa fa-google-plus"></i> Sign in with google+</a>
+              <div class="Or-sign-block">
+                <span>Or</span>
+              </div>
+            </div>
+            <form (ngSubmit)="onSubmit()" [formGroup]="bookAppoinmentForm">
+              <div class="row">
+                <div class="col-sm-12">
+                  <label>Your Name</label>
+                </div>
+                <div class="col-sm-6">
+                  <div class="form-group">
+                    <input formControlName="firstName" placeholder="First Name" type="text">
+                    <div *ngIf="submitted && bookAppoinmentForm.controls.firstName.errors" class="error">
+                      <div *ngIf="submitted && bookAppoinmentForm.controls.firstName.errors.required">
+                        Please enter first name.
+                      </div>
+                      <div *ngIf="submitted && bookAppoinmentForm.controls.firstName.errors.pattern">
+                        First name must contain characters only.
+                      </div>
+                      <div *ngIf="submitted && bookAppoinmentForm.controls.firstName.errors.maxlength">
+                        First name should not max than 10 characters.
+                      </div>
+                      <div
+                        *ngIf="!bookAppoinmentForm.controls.firstName.errors.required && bookAppoinmentForm.controls.firstName.hasError('whitespace')">
+                        Please enter first name.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="form-group">
+                    <input formControlName="lastName" placeholder="Last Name" type="text">
+                    <div *ngIf="submitted && bookAppoinmentForm.controls.lastName.errors" class="error">
+                      <div *ngIf="submitted && bookAppoinmentForm.controls.lastName.errors.required">
+                        Please enter last name.
+                      </div>
+                      <div *ngIf="submitted && bookAppoinmentForm.controls.lastName.errors.pattern">
+                        Last name must contain characters only.
+                      </div>
+                      <div *ngIf="submitted && bookAppoinmentForm.controls.lastName.errors.maxlength">
+                        Last name should not max than 10 characters.
+                      </div>
+                      <div
+                        *ngIf="!bookAppoinmentForm.controls.lastName.errors.required && bookAppoinmentForm.controls.lastName.hasError('whitespace')">
+                        Please enter last name.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-12">
+                  <div class="form-group">
+                    <label>Enter Your Email</label>
+                    <input formControlName="email" placeholder="Email Address" type="text">
+                    <div *ngIf="submitted && bookAppoinmentForm.controls.email.errors" class="error">
+                      <div *ngIf="submitted && bookAppoinmentForm.controls.email.errors.required">
+                        Please enter email.
+                      </div>
+                      <div *ngIf="submitted && bookAppoinmentForm.controls.email.errors.email">
+                        Please enter proper email.
+                      </div>
+                      <div *ngIf="submitted && bookAppoinmentForm.controls.email.errors.maxlength">
+                        Email should not max than 50 characters long.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-12">
+                  <div class="form-group">
+                    <label for="phone number">Phone Number <span>*</span></label>
+                    <input formControlName="phoneNumber" id="phone number" placeholder="Enter Phone Number" type="text">
+                    <div *ngIf="submitted && bookAppoinmentForm.controls.phoneNumber.errors" class="error">
+                      <div *ngIf="submitted && bookAppoinmentForm.controls.phoneNumber.errors.required">
+                        Please enter phone number.
+                      </div>
+                      <div *ngIf="submitted && bookAppoinmentForm.controls.phoneNumber.errors.pattern">
+                        Phone number should be number only.
+                      </div>
+                      <div *ngIf="submitted && bookAppoinmentForm.controls.phoneNumber.errors.maxlength">
+                        Phone number should not max than 16 digit.
+                      </div>
+                      <div *ngIf="submitted && bookAppoinmentForm.controls.phoneNumber.errors.minlength">
+                        hone number should not min than 10 digit.
+                      </div>
+                      <div
+                        *ngIf="!bookAppoinmentForm.controls.phoneNumber.errors.required && bookAppoinmentForm.controls.phoneNumber.hasError('whitespace')">
+                        Please enter phone number.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-12">
+                  <div class="form-group">
+                    <label for="password">Password <span>*</span> </label>
+                    <input formControlName="password" id="password" placeholder="Password " type="Password"/>
+                    <div *ngIf="submitted && bookAppoinmentForm.controls.password.errors" class="error">
+                      <div *ngIf="submitted && bookAppoinmentForm.controls.password.errors.required">
+                        Please enter password.
+                      </div>
+                      <div *ngIf="submitted && bookAppoinmentForm.controls.password.errors.pattern">
+                        Password have at least 6 characters long(1 uppercase, 1 lowercase and 1 special character).
+                      </div>
+                      <div *ngIf="submitted && bookAppoinmentForm.controls.password.errors.maxlength">
+                        Password should not max than 16 characters long.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-12">
+                  <div class="form-group">
+                    <label for="confirm password">Confirm Password <span>*</span> </label>
+                    <input formControlName="confirmPassword" id="confirm password" placeholder="Password "
+                           type="Password"/>
+                    <div *ngIf="submitted && bookAppoinmentForm.controls.confirmPassword.errors" class="error">
+                      <div *ngIf="submitted && bookAppoinmentForm.controls.confirmPassword.errors.required">
+                        Please enter confirm password.
+                      </div>
+                      <div *ngIf="bookAppoinmentForm.controls.confirmPassword.errors.NoPassswordMatch">
+                        Confirm password must be same as password.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-12">
+                  <label>DOB</label>
+                  <div class="form-group">
+                    <input formControlName="dob" placeholder="DD-MM-YYYY" type="text">
+                    <div *ngIf="submitted && bookAppoinmentForm.controls.dob.errors" class="error">
+                      <div *ngIf="submitted && bookAppoinmentForm.controls.dob.errors.required">
+                        Please enter date of birth.
+                      </div>
+                      <div *ngIf="submitted && bookAppoinmentForm.controls.dob.errors.pattern">
+                        Date must be in format dd-mm-yyyy.
+                      </div>
+                      <div
+                        *ngIf="!bookAppoinmentForm.controls.dob.errors.required && bookAppoinmentForm.controls.dob.hasError('whitespace')">
+                        Please enter date of birth.
+                      </div>
+                      <div
+                        *ngIf="!bookAppoinmentForm.controls.dob.errors.required && bookAppoinmentForm.controls.dob.hasError('yearError')">
+                        Year must be less than current year.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!--   <div class="col-sm-4 name-field">
+                      <div class="form-group">
+                          <input type="text" placeholder="MM">
+                      </div>
+                  </div>
+                  <div class="col-sm-4 middle-field">
+                      <div class="form-group">
+                          <input type="text" placeholder="DD">
+                      </div>
+                  </div>
+                  <div class="col-sm-4 last-field">
+                      <div class="form-group">
+                          <input type="text"  placeholder="YYYY">
+                      </div>
+                  </div> -->
+                <div class="col-sm-12">
+                  <label>Sex</label>
+                </div>
+                <div class="form-group">
+                  <div class="col-sm-3 gender-block">
+                    <div class="radio radio-info radio-inline">
+                      <input formControlName="gender" id="inlineRadio1" type="radio" value="M">
+                      <label for="inlineRadio1"> Male </label>
+                    </div>
+                  </div>
+                  <div class="col-sm-3 gender-block">
+                    <div class="radio radio-info radio-inline">
+                      <input formControlName="gender" id="inlineRadio2" type="radio" value="F">
+                      <label for="inlineRadio2"> Female </label>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-12">
+                  <div *ngIf="submitted && bookAppoinmentForm.controls.gender.errors" class="error">
+                    <div *ngIf="submitted && bookAppoinmentForm.controls.gender.errors.required">
+                      Please choose gender.
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-12">
+                  <div class="chaeck-box">
+                    <input class="css-checkbox" formControlName="check" id="checkboxG1" name="checkboxG2"
+                           type="checkbox"/>
+                    <label class="css-label" for="checkboxG1">I have read and accept <a href="javascript:void(0);">Terms
+                      of Use</a> and <a href="javascript:void(0);">Privacy Policy</a></label>
+                    <div *ngIf="submitted && bookAppoinmentForm.controls.check.errors" class="error">
+                      <div *ngIf="submitted && bookAppoinmentForm.controls.check.errors.required
+                                             || bookAppoinmentForm.controls.check.errors.pattern">
+                        Please Accept T&C.
+                      </div>
+                    </div>
+                  </div>
+                  <!-- <div class="chaeck-box">
+                      <input type="checkbox" name="checkboxG2" id="checkboxG2" class="css-checkbox" checked />
+                      <label for="checkboxG2" class="css-label">I have read and accept <a href="#">HIPAA Authorization</a></label>
+                      </div> -->
+                </div>
+                <div class="col-sm-12 text-center">
+                  <div class="form-group">
+                    <input class="btn btn-blue" type="submit" value="Save and Continue">
+                  </div>
+                </div>
+                <app-spinner></app-spinner>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,261 @@
+<app-banner></app-banner>
+<section>
+  <div class="about-us-section">
+    <div class="container">
+      <div class="row">
+        <div class="find-a-care">
+          <div class="col-sm-12">
+            <div class="search-block">
+              <h3>Find A Care Giver</h3>
+              <form (ngSubmit)="onSearch()" [formGroup]="searchForm">
+                <div class="form-group clearfix">
+                  <div class="row">
+                    <div class="col-sm-5">
+                      <div class="input-box">
+                        <label for="specialities">Specialities, Doctors</label>
+                        <input formControlName="field1" id="specialities"
+                               placeholder="Specialities, Doctors etc" type="text">
+                      </div>
+                      <div *ngIf="submitted && searchForm.controls.field1.errors"
+                           class="error">
+                        <div
+                          *ngIf="submitted && searchForm.controls.field1.errors.pattern">
+                          Please do not enter special characters and spaces.
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-3">
+                      <div class="input-box">
+                        <label for="zipcode">Zip Code</label>
+                        <input formControlName="field2" id="zipcode"
+                               placeholder="Enter Postal Code" type="text">
+                      </div>
+                    </div>
+                    <div class="col-sm-4">
+                      <div class="input-box">
+                        <div class="form-group">
+                          <label for="insurance">Insurance</label>
+                          <select class="form-control select" formControlName="field3"
+                                  id="insurance">
+                            <option selected="selected" value="">Insurance Carrier and Plan
+                            </option>
+                            <option *ngFor="let insurance of insurances"
+                                    [value]="insurance.id">{{ insurance.name }}
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="searchbtn-block text-center">
+                  <button class="default-btn search-btn" type="submit"><i class="fa fa-search"
+                                                                          name="search"></i>Search
+                  </button>
+                </div>
+                <app-spinner></app-spinner>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 about-left">
+          <div class="about-img">
+            <div class="zoomImg"><img alt="" src="assets/front-end/images/about-img.jpg"/></div>
+          </div>
+        </div>
+        <div class="col-sm-6 about-right">
+          <h6>About Us</h6>
+          <h2>Short Story About Our Website</h2>
+          <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium,
+            totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae
+            dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut
+            fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque
+            porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia
+            non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="we-always blue-bg">
+    <div class="container">
+      <div class="row">
+        <div class="col-sm-12 we-always-txt text-center">
+          <h6>We are available 24/7</h6>
+          <h2>We Always Ready For A Challenge</h2>
+          <a aria-label="make appointment" class="btn default-btn search-btn make-btn"
+             href="javascript:void(0);">Make Appointment</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="our-services">
+  <div class="container">
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="expert-in">
+          <div class="expert-info">
+            <div class="row">
+              <div class="col-sm-4 info-block">
+                <div class="icon-img">
+                  <img alt="" src="assets/front-end/images/expert-icon.png"/>
+                </div>
+                <div class="tel-block">
+                  <p>530+</p>
+                  <span>Expert Doctors</span>
+                </div>
+              </div>
+              <div class="col-sm-4 info-block">
+                <div class="icon-img">
+                  <img alt="" src="assets/front-end/images/award-winner-icon.png"/>
+                </div>
+                <div class="tel-block">
+                  <p>100+</p>
+                  <span>Award Winner</span>
+                </div>
+              </div>
+              <div class="col-sm-4 info-block">
+                <div class="icon-img">
+                  <img alt="" src="assets/front-end/images/satisfied.png"/>
+                </div>
+                <div class="tel-block">
+                  <p>1000+</p>
+                  <span>Satisfied Patients</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-12">
+          <div class="our-services">
+            <!-- heading-block -->
+            <div class="heading-block text-center">
+              <h6>Departments</h6>
+              <h2>Our Services</h2>
+            </div>
+            <!-- heading-block -->
+          </div>
+        </div>
+      </div>
+      <div class="services-inner">
+        <div class="container">
+          <div class="row">
+            <!-- service-box -->
+            <div class="col-sm-4 service-box text-center">
+              <!-- services-block -->
+              <div class="services-block">
+                <div class="service-icon">
+                  <a aria-label="icon label" href="#">
+                    <img alt="" src="assets/front-end/images/icon1.png"/>
+                  </a>
+                </div>
+                <div class="service-content">
+                  <h6><a aria-label="speciality label" href="#">Neurologist</a></h6>
+                  <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
+                    doloremque ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugitv.
+                  </p>
+                </div>
+                <!-- service-box -->
+              </div>
+            </div>
+            <div class="col-sm-4 service-box text-center">
+              <!-- services-block -->
+              <div class="services-block">
+                <div class="service-icon">
+                  <a aria-label="icon2 label" href="#">
+                    <img alt="" src="assets/front-end/images/icon2.png"/>
+                  </a>
+                </div>
+                <div class="service-content">
+                  <h6><a aria-label="icon2 label detail" href="#">Eye Care</a></h6>
+                  <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
+                    doloremque ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugitv.
+                  </p>
+                </div>
+                <!-- service-box -->
+              </div>
+            </div>
+            <div class="col-sm-4 service-box text-center">
+              <!-- services-block -->
+              <div class="services-block">
+                <div class="service-icon">
+                  <a aria-label="icon3 label" href="#">
+                    <img alt="" src="assets/front-end/images/icon3.png"/>
+                  </a>
+                </div>
+                <div class="service-content">
+                  <h6><a aria-label="icon3 label detail" href="#">Dental Care</a></h6>
+                  <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
+                    doloremque ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugitv.
+                  </p>
+                </div>
+                <!-- service-box -->
+              </div>
+            </div>
+            <div class="col-sm-4 service-box text-center">
+              <!-- services-block -->
+              <div class="services-block">
+                <div class="service-icon">
+                  <a aria-label="icon4 label" href="#">
+                    <img alt="" src="assets/front-end/images/icon4.png"/>
+                  </a>
+                </div>
+                <div class="service-content">
+                  <h6><a aria-label="icon4 label detail" href="#">Gynaecology & Obstetrics</a></h6>
+                  <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
+                    doloremque ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugitv.
+                  </p>
+                </div>
+                <!-- service-box -->
+              </div>
+            </div>
+            <div class="col-sm-4 service-box text-center">
+              <!-- services-block -->
+              <div class="services-block">
+                <div class="service-icon">
+                  <a aria-label="icon5 label" href="#">
+                    <img alt="" src="assets/front-end/images/icon5.png"/>
+                  </a>
+                </div>
+                <div class="service-content">
+                  <h6><a aria-label="icon5 label detail" href="#">ENT (Ear, Nose & Throat)</a></h6>
+                  <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
+                    doloremque ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugitv.
+                  </p>
+                </div>
+                <!-- service-box -->
+              </div>
+            </div>
+            <div class="col-sm-4 service-box text-center">
+              <!-- services-block -->
+              <div class="services-block">
+                <div class="service-icon">
+                  <a aria-label="icon6 label" href="#">
+                    <img alt="" src="assets/front-end/images/icon6.png"/>
+                  </a>
+                </div>
+                <div class="service-content">
+                  <h6><a aria-label="icon6 label detail" href="#">Orthopedics</a></h6>
+                  <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
+                    doloremque ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugitv.
+                  </p>
+                </div>
+                <!-- service-box -->
+              </div>
+            </div>
+          </div>
+          <!-- <div class="row">
+              <div class="col-sm-12 text-center">
+                  <a href="javascript: void(0);" class="btn default-btn search-btn"
+                      aria-label="load more">Load More</a>
+              </div>
+          </div> -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<app-testimonial></app-testimonial>

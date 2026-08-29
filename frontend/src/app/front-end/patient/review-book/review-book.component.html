@@ -1,0 +1,73 @@
+<app-appointment-banner-section></app-appointment-banner-section>
+<section class="gray-bg account-sec">
+  <div class="container clearfix">
+    <form [formGroup]="reviewForm">
+      <div class="row">
+        <div class="col-sm-12">
+          <div class="blue-border-box">
+            <div class="book-an-appointment">
+              <div class="row">
+                <div class="col-sm-12">
+                  <div class="patient-medical-info edit-review clearfix">
+                    <!-- <div class="edit-block">
+                        <a href="javascript:void(0);" (click)="doctorPage()"><i class="fa fa-pencil" aria-hidden="true"></i></a>
+                    </div> -->
+                    <h4>Dr. {{ doctorFirstName }} {{ doctorLastName }} </h4>
+                    <p>{{ date }} {{ time }}</p>
+                    <p>{{ addressOne }} {{ addressTwo }}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-sm-12">
+                  <label>Insurance</label>
+                  <div class="form-group">
+                    <div class="select-style">
+                      <select class="form-control select" formControlName="field3" formControlName="eInsuranceId"
+                              id="insurance">
+                        <option selected="selected" value="">Select Insurance</option>
+                        <option *ngFor="let insurance of insurances" [value]="insurance.id">{{ insurance.name }}
+                        </option>
+                      </select>
+                      <div *ngIf="submitted && reviewForm.controls.eInsuranceId.errors" class="error">
+                        <div *ngIf="submitted && reviewForm.controls.eInsuranceId.errors.required">
+                          Please select insurance.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-12">
+                  <div class="form-group">
+                    <label>insurance Member ID (Optional)</label>
+                    <input formControlName="memberId" placeholder="" type="text">
+                  </div>
+                </div>
+                <div class="col-sm-12">
+                  <div class="form-group">
+                    <label>What's the reason for your visit?</label>
+                    <input formControlName="purpose" placeholder="" type="text">
+                    <div *ngIf="submitted && reviewForm.controls.purpose.errors" class="error">
+                      <div *ngIf="submitted && reviewForm.controls.purpose.errors.required">
+                        Please enter reason.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-12 text-center">
+                  <div class="form-group btn_block review-block">
+                    <input (click)="signIn()" *ngIf="!authService.patientDetails" class="btn btn-blue login-page" type="submit"
+                           value="Sign in">
+                    <input (click)="onSubmit()" *ngIf="authService.patientDetails" class="btn btn-blue border-none-btn"
+                           type="submit" value="Book Appointment">
+                  </div>
+                </div>
+                <app-spinner></app-spinner>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>

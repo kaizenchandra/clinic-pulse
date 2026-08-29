@@ -1,0 +1,554 @@
+<app-banner-section [title]="register"></app-banner-section>
+<section class="white-bg account-sec">
+  <div class="container">
+    <div class="row">
+      <div class="col-sm-12">
+        <h2 class="sectionHeading">Choose Account Type</h2>
+      </div>
+      <div class="col-sm-12">
+        <div class="account-tab">
+          <!-- Nav tabs -->
+          <ul class="nav nav-tabs" role="tablist">
+            <li class="active">
+              <a (click)="userRole(1)" aria-controls="patient" aria-label="patient tab" data-toggle="tab" href="#patient"
+                 role="tab">
+                <svg height="150" viewBox="0 0 84 101" width="150" xmlns="http://www.w3.org/2000/svg">
+                  <path class="cls-1" d="M65.967,45.53H52V38.9a16.533,16.533,0,0,0,6.667-13.253V10.742A9.97,9.97,0,0,0,48.667.8h-25A1.662,1.662,0,0,0,22,2.459a9.926,9.926,0,0,0,4.7,8.415,16.381,16.381,0,0,0-1.367,6.494v8.283A16.532,16.532,0,0,0,32,38.9V45.53H18.033A15.985,15.985,0,0,0,2,61.466V88.6a11.619,11.619,0,0,0,10,11.463V100.2H80.333A1.662,1.662,0,0,0,82,98.54V61.466A15.985,15.985,0,0,0,65.967,45.53Zm-37.3-19.879V17.368a13.183,13.183,0,0,1,1.1-5.235A9.909,9.909,0,0,0,32,12.4H49.367l5.967,10.387v2.866A13.334,13.334,0,0,1,28.667,25.651Zm5,23.192a1.662,1.662,0,0,0,1.667-1.656V40.825a16.659,16.659,0,0,0,13.333,0v6.361a1.662,1.662,0,0,0,1.667,1.656h2.8l-1,3.628a10.015,10.015,0,0,1-8.467,4.655H40.333a10.011,10.011,0,0,1-8.567-4.82l-0.95-3.462h2.85Zm16.667,9.791L45.55,75.994a6.53,6.53,0,0,0-3.083,3.015l-1.5,2.965h-1.55l-6.1-23.54a13.157,13.157,0,0,0,7.017,2h3.333A13.393,13.393,0,0,0,50.333,58.634Zm-45,2.833a12.678,12.678,0,0,1,12.7-12.623h1L27.65,81.974H18.667V68.722A1.662,1.662,0,0,0,17,67.066H5.333v-5.6ZM22,96.884H13.667A8.308,8.308,0,0,1,5.333,88.6V70.379h10V83.631A1.662,1.662,0,0,0,17,85.287h5v11.6Zm3.333,0v-11.6H28.5l3.017,11.6H25.333Zm26.667,0H43.3l-2.967-11.6H52v11.6ZM48.667,81.974H44.7L45.45,80.5a3.335,3.335,0,0,1,2.967-1.839h5A5,5,0,0,1,48.667,81.974Zm10,13.252A1.662,1.662,0,0,1,57,96.884H55.333v-11.6H57a1.662,1.662,0,0,1,1.667,1.657v8.283Zm20,1.657h-10v-26.5h10v26.5Zm0-35.417v5.6H67a1.662,1.662,0,0,0-1.667,1.656V96.884H61.7a4.945,4.945,0,0,0,.3-1.657V86.944a4.985,4.985,0,0,0-5-4.97H55.333A8.135,8.135,0,0,0,57,77.369l7.933-28.526h1.033a12.678,12.678,0,0,1,12.7,12.623h0ZM38.378,30.6a1.675,1.675,0,0,0,.288.021h5V27.308H40.633L42,19.29l-3.333-.53L37,28.7A1.658,1.658,0,0,0,38.378,30.6Z" data-name="Forma 1" fill="#a4aab3" fill-rule="evenodd"
+                        id="Forma_1"/>
+                </svg>
+              </a>
+              <span>Patient</span>
+            </li>
+            <li>
+              <a (click)="userRole(2)" aria-controls="doctor" aria-label="doctor tab" data-toggle="tab" href="#doctor"
+                 role="tab">
+                <svg height="150" viewBox="0 0 84 101" width="150" xmlns="http://www.w3.org/2000/svg">
+                  <path class="cls-1" d="M83.4,92.166L79.31,68.336a6.791,6.791,0,0,0-4.771-5.382L63.52,59.641a12.258,12.258,0,0,0-8.528-10.634c0.349-.386.672-0.77,0.969-1.146a21.274,21.274,0,0,0,4.38-9.475h0.85a4.007,4.007,0,0,0,4.01-4V32.343a4.02,4.02,0,0,0-2.078-3.494V23.925a1.352,1.352,0,0,0-2.7,0v5.529a8.367,8.367,0,0,0-1.8.518,1.344,1.344,0,0,0-.19.085c-0.145.066-.291,0.135-0.435,0.214V19.412a5.457,5.457,0,0,0-5.46-5.44H48.8A5.624,5.624,0,0,0,45.26,15.23l-0.366.3a3.788,3.788,0,0,1-4.782,0l-0.366-.3A5.624,5.624,0,0,0,36.2,13.971H32.471a5.457,5.457,0,0,0-5.46,5.44V30.27c-0.145-.078-0.29-0.148-0.435-0.214a1.348,1.348,0,0,0-.19-0.085,8.371,8.371,0,0,0-1.8-.518V15.474a7.936,7.936,0,0,1,7.941-7.913H52.477a7.936,7.936,0,0,1,7.941,7.913v2.118a1.352,1.352,0,0,0,2.7,0V15.474A10.639,10.639,0,0,0,52.477,4.867H32.529A10.639,10.639,0,0,0,21.883,15.474V28.85A4.02,4.02,0,0,0,19.8,32.343v2.048a4.007,4.007,0,0,0,4.009,4h0.85a21.271,21.271,0,0,0,4.38,9.475c0.3,0.376.62,0.76,0.968,1.145a12.3,12.3,0,0,0-8.527,10.635L10.467,62.954A6.791,6.791,0,0,0,5.7,68.336L4.037,78.013a1.352,1.352,0,0,0,2.666.454L8.362,68.79a4.108,4.108,0,0,1,2.886-3.256L21.439,62.47v2.665A6.663,6.663,0,0,0,15.9,71.208L14.91,83.8A3.43,3.43,0,0,0,18.337,87.5h1.686a1.347,1.347,0,1,0,0-2.695H18.337a0.731,0.731,0,0,1-.73-0.787l0.985-12.6a4,4,0,0,1,4.071-3.7l0.223,0h0.031a4.053,4.053,0,0,1,3.776,2.413,4.122,4.122,0,0,1,.317,1.294l0.985,12.6a0.731,0.731,0,0,1-.73.786H25.578a1.347,1.347,0,1,0,0,2.695h1.686A3.43,3.43,0,0,0,30.69,83.8l-0.985-12.6a6.8,6.8,0,0,0-.523-2.136,6.69,6.69,0,0,0-5.039-3.946V61.657l4.649-1.4c0.423,0.888,1.261,2.806,2.921,6.94,1.673,4.172,3.753,9.519,5.748,14.717a1.34,1.34,0,0,0,.049.128c1.331,3.47,2.622,6.869,3.727,9.8a1.354,1.354,0,0,0,2.532,0c1.1-2.932,2.4-6.331,3.727-9.8a1.34,1.34,0,0,0,.049-0.128c1.993-5.2,4.072-10.539,5.744-14.709,1.662-4.14,2.5-6.06,2.924-6.948l4.649,1.4v7.958a7,7,0,1,0,2.7.006V62.47l10.191,3.064a4.108,4.108,0,0,1,2.886,3.256l4.085,23.83a1.339,1.339,0,0,1-1.324,1.563H5.6A1.339,1.339,0,0,1,4.276,92.62l1.348-7.865A1.352,1.352,0,0,0,2.959,84.3L1.61,92.166A4.037,4.037,0,0,0,5.6,96.878H79.406A4.037,4.037,0,0,0,83.4,92.166ZM60.434,32.2a5.829,5.829,0,0,1,1.305-.176,1.381,1.381,0,0,0,.661-0.156,1.272,1.272,0,0,1,.1.477v2.048a1.3,1.3,0,0,1-1.305,1.3H60.434V32.2h0ZM24.571,35.692H23.814a1.3,1.3,0,0,1-1.305-1.3V32.343a1.276,1.276,0,0,1,.1-0.477,1.384,1.384,0,0,0,.661.156,6.059,6.059,0,0,1,1.305.176v3.493h0Zm2.7,1.511v-3.54a1.9,1.9,0,0,0,2.44-1.812V19.412a2.754,2.754,0,0,1,2.756-2.746H36.2a2.905,2.905,0,0,1,1.83.651l0.366,0.3a6.5,6.5,0,0,0,8.206,0l0.366-.3a2.9,2.9,0,0,1,1.83-.651h3.733a2.754,2.754,0,0,1,2.756,2.746V31.85a1.9,1.9,0,0,0,2.44,1.814V37.2c0,1.967-1.365,5.788-3.895,8.993a17.8,17.8,0,0,1-3.241,3.2,1.262,1.262,0,0,0-.121.091,13.22,13.22,0,0,1-15.941,0,1.3,1.3,0,0,0-.12-0.09,17.8,17.8,0,0,1-3.241-3.2C28.641,42.99,27.276,39.17,27.276,37.2ZM51.362,58.972L42.5,65.57l-8.859-6.6a6.376,6.376,0,0,0,1.371-3.815V52.984a15.931,15.931,0,0,0,14.977,0v2.172A6.376,6.376,0,0,0,51.362,58.972Zm-19.976-1.5a3.712,3.712,0,0,0-2.28-.114c-0.033.008-.066,0.017-0.1,0.026l-4.672,1.4a9.592,9.592,0,0,1,7.972-7.55v3.922A3.555,3.555,0,0,1,31.387,57.468ZM56,57.38h0a3.707,3.707,0,0,0-2.373.089,3.555,3.555,0,0,1-.923-2.311V51.232a9.517,9.517,0,0,1,7.978,7.553Z" data-name="Forma 2" fill="#a4aab3" fill-rule="evenodd"
+                        id="Forma_2"/>
+                </svg>
+              </a>
+              <span>Doctor</span>
+            </li>
+          </ul>
+          <!-- Tab panes -->
+          <div class="tab-content">
+            <div class="tab-pane active" id="patient" role="tabpanel">
+              <div class="doctorContainer clearfix">
+                <h6>Fill in the form below to create an account</h6>
+                <form (ngSubmit)="onSubmit()" [formGroup]="patientForm">
+                  <div class="row">
+                    <div class="col-sm-4">
+                      <label for="firstName">First Name <span>*</span></label>
+                    </div>
+                    <div class="col-sm-4">
+                      <label for="middleName">Middle Name <span>*</span></label>
+                    </div>
+                    <div class="col-sm-4">
+                      <label for="lastName">Last Name <span>*</span></label>
+                    </div>
+                    <div class="col-sm-4 name-field">
+                      <div class="form-group">
+                        <input formControlName="firstName" id="firstName" placeholder="First Name" type="text">
+                        <div *ngIf="submitted && patientForm.controls.firstName.errors" class="error">
+                          <div *ngIf="submitted && patientForm.controls.firstName.errors.required">
+                            Please enter first name.
+                          </div>
+                          <div *ngIf="submitted && patientForm.controls.firstName.errors.pattern">
+                            First name must contain characters only.
+                          </div>
+                          <div *ngIf="submitted && patientForm.controls.firstName.errors.maxlength">
+                            First name should not max than 10 characters.
+                          </div>
+                          <div
+                            *ngIf="!patientForm.controls.firstName.errors.required && patientForm.controls.firstName.hasError('whitespace')">
+                            Please enter first name
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-4 middle-field">
+                      <div class="form-group">
+                        <input formControlName="middleName" id="middleName" placeholder="Middle Name" type="text">
+                        <div *ngIf="submitted && patientForm.controls.middleName.errors" class="error">
+                          <div *ngIf="submitted && patientForm.controls.middleName.errors.pattern">
+                            Middle name must contain characters only.
+                          </div>
+                          <div *ngIf="submitted && patientForm.controls.middleName.errors.maxlength">
+                            Middle name should not max than 10 characters.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-4 last-field">
+                      <div class="form-group">
+                        <input formControlName="lastName" id="lastName" placeholder="Last Name" type="text">
+                        <div *ngIf="submitted && patientForm.controls.lastName.errors" class="error">
+                          <div *ngIf="submitted && patientForm.controls.lastName.errors.required">
+                            Please enter last name.
+                          </div>
+                          <div *ngIf="submitted && patientForm.controls.lastName.errors.pattern">
+                            Last name must contain characters only.
+                          </div>
+                          <div *ngIf="submitted && patientForm.controls.lastName.errors.maxlength">
+                            Last name should not max than 10 characters.
+                          </div>
+                          <div
+                            *ngIf="!patientForm.controls.lastName.errors.required && patientForm.controls.lastName.hasError('whitespace')">
+                            Please enter last name.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-12">
+                      <div class="form-group input-box">
+                        <label for="email">Email Address <span>*</span></label>
+                        <input formControlName="email" id="email" placeholder="Enter Email Address" type="text"/>
+                        <div *ngIf="submitted && patientForm.controls.email.errors" class="error">
+                          <div *ngIf="submitted && patientForm.controls.email.errors.required">
+                            Please enter email.
+                          </div>
+                          <div *ngIf="submitted && patientForm.controls.email.errors.email">
+                            Please enter proper email.
+                          </div>
+                          <div *ngIf="submitted && patientForm.controls.email.errors.maxlength">
+                            Email should not max than 50 characters long.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-12">
+                      <div class="form-group">
+                        <label for="phone number">Phone Number <span>*</span></label>
+                        <input formControlName="phoneNumber" id="phone number" placeholder="Enter Phone Number"
+                               type="text"/>
+                        <div *ngIf="submitted && patientForm.controls.phoneNumber.errors" class="error">
+                          <div *ngIf="submitted && patientForm.controls.phoneNumber.errors.required">
+                            Please enter phone number.
+                          </div>
+                          <div *ngIf="submitted && patientForm.controls.phoneNumber.errors.pattern">
+                            Phone number should be number only.
+                          </div>
+                          <div *ngIf="submitted && patientForm.controls.phoneNumber.errors.maxlength">
+                            Phone number should not max than 16 digit.
+                          </div>
+                          <div *ngIf="submitted && patientForm.controls.phoneNumber.errors.minlength">
+                            Phone number should not min than 10 digit.
+                          </div>
+                          <div
+                            *ngIf="!patientForm.controls.phoneNumber.errors.required && patientForm.controls.phoneNumber.hasError('whitespace')">
+                            Please enter phone number.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-12">
+                      <div class="form-group">
+                        <label for="password">Password <span>*</span> </label>
+                        <input formControlName="password" id="password" placeholder="Password " type="Password"/>
+                        <div *ngIf="submitted && patientForm.controls.password.errors" class="error">
+                          <div *ngIf="submitted && patientForm.controls.password.errors.required">
+                            Please enter password.
+                          </div>
+                          <div *ngIf="submitted && patientForm.controls.password.errors.pattern">
+                            Password have at least 6 characters long(1 uppercase, 1 lowercase and 1 special character).
+                          </div>
+                          <div *ngIf="submitted && patientForm.controls.password.errors.maxlength">
+                            Password should not max than 16 characters long.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-12">
+                      <div class="form-group">
+                        <label for="confirm password">Confirm Password <span>*</span> </label>
+                        <input formControlName="confirmPassword" id="confirm password" placeholder="Password "
+                               type="Password"/>
+                        <div *ngIf="submitted && patientForm.controls.confirmPassword.errors" class="error">
+                          <div *ngIf="submitted && patientForm.controls.confirmPassword.errors.required">
+                            Please enter confirm password.
+                          </div>
+                          <div *ngIf="patientForm.controls.confirmPassword.errors.NoPassswordMatch">Confirm password
+                            must be same as password.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-12">
+                      <div class="form-group">
+                        <label for="dob">Date of Birth <span>*</span></label>
+                        <input formControlName="dob" id="datepicker" placeholder="Date Of Birth (format dd-mm-yyyy)"
+                               type="text"> <img class="calendar-icon"
+                                                           src="assets/front-end/images/callender-icon.png"/>
+                        <div *ngIf="submitted && patientForm.controls.dob.errors" class="error">
+                          <div *ngIf="submitted && patientForm.controls.dob.errors.required">
+                            Please enter date of birth.
+                          </div>
+                          <div *ngIf="submitted && patientForm.controls.dob.errors.pattern">
+                            Date must be in format dd-mm-yyyy (year must be greater than 1900).
+                          </div>
+                          <div
+                            *ngIf="!patientForm.controls.dob.errors.required && patientForm.controls.dob.hasError('whitespace')">
+                            Please enter date of birth.
+                          </div>
+                          <div
+                            *ngIf="!patientForm.controls.dob.errors.required && patientForm.controls.dob.hasError('yearError')">
+                            Year must be less than current year.
+                          </div>
+                          <!-- <div *ngIf="!patientForm.controls.dob.errors.required && patientForm.controls.dob.hasError('monthError')">Year must be equal to current month.</div> -->
+                          <!-- <div *ngIf="!patientForm.controls.dob.errors.required && patientForm.controls.dob.hasError('dateError')">Year must be less than current year.</div> -->
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-12">
+                      <label>Gender <span>*</span></label>
+                    </div>
+                    <div class="col-sm-2 gender-block">
+                      <div class="radio radio-info radio-inline">
+                        <input formControlName="gender" id="inlineRadio1" type="radio" value="M">
+                        <label for="inlineRadio1"> Male </label>
+                      </div>
+                    </div>
+                    <div class="col-sm-2 gender-block">
+                      <div class="radio radio-info radio-inline">
+                        <input formControlName="gender" id="inlineRadio2" type="radio" value="F">
+                        <label for="inlineRadio2"> Female </label>
+                      </div>
+                    </div>
+                    <div class="col-sm-12">
+                      <div *ngIf="submitted && patientForm.controls.gender.errors" class="error">
+                        <div *ngIf="submitted && patientForm.controls.gender.errors.required">
+                          Please choose gender.
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-12">
+                      <div class="form-group">
+                        <input class="btn btn-blue" type="submit" value="Register">
+                      </div>
+                    </div>
+                  </div>
+                </form>
+              </div>
+              <div class="tab-footer">
+                <p>Already a member? <a aria-label="login route" href="javascript:void(0);" routerLink="/login">Login
+                  Here!</a></p>
+              </div>
+            </div>
+            <div class="tab-pane" id="doctor" role="tabpanel">
+              <div *ngIf="showTemplate == 'pageOne'" class="doctorContainer clearfix">
+                <h6>Fill in the form below to create an account</h6>
+                <form (ngSubmit)="onDoctorFormSubmit()" [formGroup]="doctorForm">
+                  <div class="row">
+                    <div class="col-sm-4">
+                      <label for="firstName">Your Name <span>*</span></label>
+                    </div>
+                    <div class="col-sm-4">
+                      <label for="middleName">Middle Name <span>*</span></label>
+                    </div>
+                    <div class="col-sm-4">
+                      <label for="lastName">Last Name <span>*</span></label>
+                    </div>
+                    <div class="col-sm-4 name-field">
+                      <div class="form-group">
+                        <input formControlName="firstName" id="firstName" placeholder="First Name" type="text">
+                        <div *ngIf="submit && doctorForm.controls.firstName.errors" class="error">
+                          <div *ngIf="submit && doctorForm.controls.firstName.errors.required">
+                            Please enter first name.
+                          </div>
+                          <div *ngIf="submit && doctorForm.controls.firstName.errors.pattern">
+                            First name must contain characters only.
+                          </div>
+                          <div *ngIf="submit && doctorForm.controls.firstName.errors.maxlength">
+                            First name should not max than 10 characters.
+                          </div>
+                          <div
+                            *ngIf="!doctorForm.controls.firstName.errors.required && doctorForm.controls.firstName.hasError('whitespace')">
+                            Please enter first name.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-4 middle-field">
+                      <div class="form-group">
+                        <input formControlName="middleName" id="middleName" name="" placeholder="Middle Name"
+                               type="text">
+                        <div *ngIf="submit && doctorForm.controls.middleName.errors" class="error">
+                          <div *ngIf="submit && doctorForm.controls.middleName.errors.pattern">
+                            Middle name must contain characters only.
+                          </div>
+                          <div *ngIf="submit && doctorForm.controls.middleName.errors.maxlength">
+                            Middle name should not max than 10 characters.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-4 last-field">
+                      <div class="form-group">
+                        <input formControlName="lastName" id="lastName" name="" placeholder="Last Name" type="text">
+                        <div *ngIf="submit && doctorForm.controls.lastName.errors" class="error">
+                          <div *ngIf="submit && doctorForm.controls.lastName.errors.required">
+                            Please enter last name.
+                          </div>
+                          <div *ngIf="submit && doctorForm.controls.lastName.errors.pattern">
+                            Last name must contain characters only.
+                          </div>
+                          <div *ngIf="submit && doctorForm.controls.lastName.errors.maxlength">
+                            Last name should not max than 10 characters.
+                          </div>
+                          <div
+                            *ngIf="!doctorForm.controls.lastName.errors.required && doctorForm.controls.lastName.hasError('whitespace')">
+                            Please enter last name.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-12">
+                      <div class="form-group">
+                        <label for="speciality">Specialty <span>*</span></label>
+                        <div class="select-style">
+                          <select class="select form-control" formControlName="speciality" id="speciality">
+                            <option selected="selected" value="">Select Specialty</option>
+                            <option
+                              *ngFor="let speciality of specialityService.specialities"
+                              [value]="speciality.id">{{ speciality.name }}
+                            </option>
+                          </select>
+                          <div *ngIf="submit && doctorForm.controls.speciality.errors" class="error">
+                            <div *ngIf="submit && doctorForm.controls.speciality.errors.required">
+                              Please choose specialty.
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-12">
+                      <div class="form-group">
+                        <label for="email">Email Address <span>*</span></label>
+                        <input formControlName="email" id="email" name="" placeholder="Enter Email Address"
+                               type="text"/>
+                        <div *ngIf="submit && doctorForm.controls.email.errors" class="error">
+                          <div *ngIf="submit && doctorForm.controls.email.errors.required">
+                            Please enter email.
+                          </div>
+                          <div *ngIf="submit && doctorForm.controls.email.errors.email">
+                            Please enter proper email.
+                          </div>
+                          <div *ngIf="submit && doctorForm.controls.email.errors.maxlength">
+                            Email should not max than 50 characters long.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-12">
+                      <div class="form-group">
+                        <label for="phone number">Phone Number <span>*</span></label>
+                        <input formControlName="phoneNumber" id="phone number" placeholder="Enter Phone Number"
+                               type="text"/>
+                        <div *ngIf="submit && doctorForm.controls.phoneNumber.errors" class="error">
+                          <div *ngIf="submit && doctorForm.controls.phoneNumber.errors.required">
+                            Please enter phone number.
+                          </div>
+                          <div *ngIf="submit && doctorForm.controls.phoneNumber.errors.pattern">
+                            Phone number should be number only.
+                          </div>
+                          <div *ngIf="submit && doctorForm.controls.phoneNumber.errors.maxlength">
+                            Phone number should not max than 16 digit.
+                          </div>
+                          <div *ngIf="submit && doctorForm.controls.phoneNumber.errors.minlength">
+                            Phone number should not min than 10 digit.
+                          </div>
+                          <div
+                            *ngIf="!doctorForm.controls.phoneNumber.errors.required && doctorForm.controls.phoneNumber.hasError('whitespace')">
+                            Please enter phone number.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-12">
+                      <div class="form-group">
+                        <label for="password">Password <span>*</span> </label>
+                        <input formControlName="password" id="password" placeholder="Password " type="Password"/>
+                        <div *ngIf="submit && doctorForm.controls.password.errors" class="error">
+                          <div *ngIf="submit && doctorForm.controls.password.errors.required">
+                            Please enter password.
+                          </div>
+                          <div *ngIf="submit && doctorForm.controls.password.errors.pattern">
+                            Password have at least 6 characters long(1 uppercase, 1 lowercase and 1 special character).
+                          </div>
+                          <div *ngIf="submit && doctorForm.controls.password.errors.maxlength">
+                            Password should not max than 16 characters long.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-12">
+                      <div class="form-group">
+                        <label for="confirmPassword">Confirm Password <span>*</span> </label>
+                        <input formControlName="confirmPassword" id="confirmPassword" name="" placeholder="Password "
+                               type="Password"/>
+                        <div *ngIf="submit && doctorForm.controls.confirmPassword.errors" class="error">
+                          <div *ngIf="submit && doctorForm.controls.confirmPassword.errors.required">
+                            Please enter confirm password.
+                          </div>
+                          <div *ngIf="doctorForm.controls.confirmPassword.errors.NoPassswordMatch">Confirm password must
+                            be same as password.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-12">
+                      <div class="form-group">
+                        <label for="datepicker">Date of Birth <span>*</span></label>
+                        <input formControlName="dob" id="datepicker" placeholder="Date Of Birth (format dd-mm-yyyy)"
+                               type="text"> <img class="calendar-icon"
+                                                           src="assets/front-end/images/callender-icon.png"/>
+                        <div *ngIf="submit && doctorForm.controls.dob.errors" class="error">
+                          <div *ngIf="submit && doctorForm.controls.dob.errors.required">
+                            Please enter date of birth.
+                          </div>
+                          <div *ngIf="submit && doctorForm.controls.dob.errors.pattern">
+                            Date must be in format dd-mm-yyyy (year must be greater than 1900).
+                          </div>
+                          <div
+                            *ngIf="!doctorForm.controls.dob.errors.required && doctorForm.controls.dob.hasError('whitespace')">
+                            Please enter date of birth.
+                          </div>
+                          <div
+                            *ngIf="!doctorForm.controls.dob.errors.required && doctorForm.controls.dob.hasError('yearError')">
+                            Year must be less than current year.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-12">
+                      <label>Gender <span>*</span></label>
+                    </div>
+                    <div class="col-sm-2 gender-block">
+                      <div class="radio radio-info radio-inline">
+                        <input formControlName="gender" id="radio1" type="radio" value="M">
+                        <label for="radio1"> Male </label>
+                      </div>
+                    </div>
+                    <div class="col-sm-2 gender-block">
+                      <div class="radio radio-info radio-inline">
+                        <input formControlName="gender" id="radio2" type="radio" value="F">
+                        <label for="radio2"> Female </label>
+                      </div>
+                    </div>
+                    <div class="col-sm-12">
+                      <div *ngIf="submit && doctorForm.controls.gender.errors" class="error">
+                        <div *ngIf="submit && doctorForm.controls.gender.errors.required">
+                          Please choose gender.
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-12">
+                      <div class="form-group">
+                        <input class="btn btn-blue" name="" type="submit" value="Get Started">
+                      </div>
+                    </div>
+                  </div>
+                </form>
+              </div>
+              <div *ngIf="showTemplate == 'pageTwo'" class="doctorContainer clearfix">
+                <h6>License Verification</h6>
+                <form (ngSubmit)="onLicenseSubmit()" [formGroup]="licenseForm">
+                  <div class="row">
+                    <div class="col-sm-12">
+                      <div class="form-group">
+                        <label for="license">License Number <span>*</span></label>
+                        <input formControlName="licenceNumber" id="license" placeholder="Enter License Number"
+                               type="text"/>
+                        <div *ngIf="licenseSubmit && licenseForm.controls.licenceNumber.errors" class="error">
+                          <div *ngIf="licenseSubmit && licenseForm.controls.licenceNumber.errors.required">
+                            Please enter license number.
+                          </div>
+                          <div
+                            *ngIf="!licenseForm.controls.licenceNumber.errors.required && licenseForm.controls.licenceNumber.hasError('whitespace')">
+                            Please enter license number.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-6">
+                      <div class="form-group">
+                        <label for="npn">NPN</label>
+                        <input formControlName="npn" id="npn" placeholder="NPN" type="text"/>
+                        <div *ngIf="licenseSubmit && licenseForm.controls.npn.errors" class="error">
+                          <div *ngIf="licenseSubmit && licenseForm.controls.npn.errors.required">
+                            Please enter npn number.
+                          </div>
+                        </div>
+                        <!-- <div *ngIf="!licenseForm.controls.npn.errors.required && licenseForm.controls.npn.hasError('whitespace')">
+                                Please enter npn number.
+                        </div> -->
+                      </div>
+                    </div>
+                    <div class="col-sm-6">
+                      <div class="form-group">
+                        <label for="expiry date">Expiration Date</label>
+                        <input formControlName="expirationDate" id="expiry date"
+                               placeholder="Expiration Date(format dd-mm-yyyy)" type="text">
+                        <div *ngIf="licenseSubmit && licenseForm.controls.expirationDate.errors" class="error">
+                          <div *ngIf="licenseSubmit && licenseForm.controls.expirationDate.errors.required">
+                            Please enter expiration date.
+                          </div>
+                          <div
+                            *ngIf="!licenseForm.controls.expirationDate.errors.required && licenseForm.controls.expirationDate.hasError('whitespace')">
+                            Please enter expiration date.
+                          </div>
+                          <div *ngIf="licenseSubmit && licenseForm.controls.expirationDate.errors.pattern">
+                            Expiration date must be in format dd-mm-yyyy.
+                          </div>
+                          <div
+                            *ngIf="!licenseForm.controls.expirationDate.errors.required && licenseForm.controls.expirationDate.hasError('yearError')">
+                            Year must be greater than or equal to current year.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-12">
+                      <div class="form-group">
+                        <label for="attachment">Attachment</label>
+                        <div class="form-control">
+                          <input (change)="onFileChange($event)" formControlName="image" id="attachment" name=""
+                                 type="file">
+                        </div>
+                        <div *ngIf="licenseSubmit && licenseForm.controls.image.errors" class="error">
+                          <div *ngIf="licenseSubmit && licenseForm.controls.image.errors.required">
+                            Please select license file.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-12">
+                      <div class="form-group">
+                        <input class="btn btn-blue" type="submit" value="Submit">
+                      </div>
+                    </div>
+                  </div>
+                </form>
+              </div>
+              <div *ngIf="showTemplate == 'pageThree'" class="doctorContainer clearfix">
+                <div class="thankyou-block text-center">
+                  <h2>Thank You!</h2>
+                  <h3>A representative will reach out to you soon.</h3>
+                  <p>We’ll reach out you to make sure our application is a great fit for your practice and review your
+                    qualifications</p>
+                  <a aria-label="login page route" class="btn btn-blue login-page" href="javascript:void(0)"
+                     routerLink="/login">
+                    Go to Login Page
+                  </a>
+                </div>
+              </div>
+              <div *ngIf="showTemplate != 'pageThree'" class="tab-footer">
+                <p>Already a member? <a aria-label="login route" href="javascript:void(0);" routerLink="/login">Login
+                  Here!</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

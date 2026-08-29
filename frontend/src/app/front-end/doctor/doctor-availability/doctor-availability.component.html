@@ -1,0 +1,270 @@
+<section class="gray-bg account-sec">
+  <div class="container clearfix">
+    <form (ngSubmit)="onSubmit()" [formGroup]="availabilityForm">
+      <div class="row">
+        <div class="col-sm-12">
+          <div class="blue-border-box">
+            <div class="book-an-appointment availability-block">
+              <div class="row">
+                <div class="col-sm-12">
+                  <h4>Availability</h4>
+                  <div class="form-group">
+                    <label>Select Office</label>
+                    <div class="form-group">
+                      <select class="form-control select" formControlName="eAddressId">
+                        <option selected="selected" value="">Select Address</option>
+                        <option *ngFor="let address of authservice.doctorDetails['addresses']"
+                                [value]="address.addressId">
+                          {{ address.addressLineOne + ", " + address.addressLineTwo }}
+                        </option>
+                      </select>
+                      <div *ngIf="submitted && availabilityForm.controls.eAddressId.errors"
+                           class="error">
+                        <div
+                          *ngIf="submitted && availabilityForm.controls.eAddressId.errors.required">
+                          Please select address.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-12">
+                  <h4>Calendar appearance</h4>
+                </div>
+                <div class="col-sm-12">
+                  <div class="form-group">
+                    <label>Show the first day of the week as:</label>
+                    <div class="select-style week-block">
+                      <select class="form-control select" formControlName="firstDayOfWeek">
+                        <option selected value="">Select first day of week</option>
+                        <option value="sunday">Sunday</option>
+                        <option value="Monday">Monday</option>
+                        <option value="Tuesday">Tuesday</option>
+                        <option value="Wednesday">Wednesday</option>
+                        <option value="Thursday">Thursday</option>
+                        <option value="Friday">Friday</option>
+                        <option value="saturday">saturday</option>
+                      </select>
+                      <div *ngIf="submitted && availabilityForm.controls.firstDayOfWeek.errors"
+                           class="error">
+                        <div
+                          *ngIf="submitted && availabilityForm.controls.firstDayOfWeek.errors.required">
+                          Please select fisrt day of the week.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-12">
+                  <label>Show Hours in:</label>
+                  <div class="form-group">
+                    <div class="gender-block">
+                      <div class="radio radio-info radio-inline">
+                        <input formControlName="interval" id="inlineRadio1" type="radio" value="15">
+                        <label for="inlineRadio1"> 15-minute increments </label>
+                      </div>
+                    </div>
+                    <div class="gender-block">
+                      <div class="radio radio-info radio-inline">
+                        <input formControlName="interval" id="inlineRadio2" type="radio" value="30">
+                        <label for="inlineRadio2"> 30-minute increments </label>
+                      </div>
+                    </div>
+                    <div *ngIf="submitted && availabilityForm.controls.interval.errors"
+                         class="error">
+                      <div
+                        *ngIf="submitted && availabilityForm.controls.interval.errors.required">
+                        Please select hours.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-12">
+                  <label>Show work week as:</label>
+                  <div class="form-group">
+                    <ul class="show-week">
+                      <li *ngFor="let date of dates">
+                        <div class="chaeck-box">
+                          <input (change)="onChange(date.id, $event.target.checked)" [checked]="isDateExist(date.id)"
+                                 class="css-checkbox" formControlName="availableDays"
+                                 id="{{date.id}}"
+                                 type="checkbox"/>
+                          <label class="css-label" for="{{date.id}}"> {{ date.name }} </label>
+                        </div>
+                      </li>
+                    </ul>
+                    <div *ngIf="submitted && availabilityForm.controls.availableDays.errors"
+                         class="error">
+                      <div
+                        *ngIf="submitted && availabilityForm.controls.availableDays.errors.required">
+                        Please select work days.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-12">
+                  <label>Available Days</label>
+                  <div class="form-group">
+                    <div class="row">
+                      <div class="col-sm-6">
+                        <label class="time-info-bl">Start Date</label>
+                        <div class="select-style">
+                          <input formControlName="startDate" placeholder="Enter start date"
+                                 type="text">
+                          <div *ngIf="submitted && availabilityForm.controls.startDate.errors"
+                               class="error">
+                            <div
+                              *ngIf="submitted && availabilityForm.controls.startDate.errors.required">
+                              Please select start date.
+                            </div>
+                            <div
+                              *ngIf="submitted && availabilityForm.controls.startDate.errors.pattern">
+                              Start date must be in format dd-mm-yyyy.
+                            </div>
+                            <div
+                              *ngIf="!availabilityForm.controls.startDate.errors.required &&   availabilityForm.controls.startDate.hasError('whitespace')">
+                              Please select start date.
+                            </div>
+                            <div
+                              *ngIf="!availabilityForm.controls.startDate.errors.required && availabilityForm.controls.startDate.hasError('yearError')">
+                              Year must be equal to current year.
+                            </div>
+                          </div>
+                        </div>
+
+                      </div>
+                      <div class="col-sm-6">
+                        <label class="time-info-bl">End Date</label>
+                        <div class="select-style">
+                          <input formControlName="endDate" placeholder="Enter end date"
+                                 type="text">
+                          <div *ngIf="submitted && availabilityForm.controls.endDate.errors"
+                               class="error">
+                            <div
+                              *ngIf="submitted && availabilityForm.controls.endDate.errors.required">
+                              Please select end date.
+                            </div>
+                            <div
+                              *ngIf="submitted && availabilityForm.controls.endDate.errors.pattern">
+                              End date must be in format dd-mm-yyyy.
+                            </div>
+                            <div
+                              *ngIf="!availabilityForm.controls.endDate.errors.required && availabilityForm.controls.endDate.hasError('whitespace')">
+                              Please select end date.
+                            </div>
+                            <div
+                              *ngIf="!availabilityForm.controls.endDate.errors.required && availabilityForm.controls.endDate.hasError('yearError')">
+                              Year must be equal to current year.
+                            </div>
+                          </div>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-12">
+                  <label>Available Hours</label>
+                  <div class="form-group">
+                    <div class="row">
+                      <div class="col-sm-6">
+                        <label class="time-info-bl">Start time</label>
+                        <div class="select-style">
+                          <select class="form-control select" formControlName="startTime">
+                            <option selected value="">Select start time</option>
+                            <option>8:00 AM</option>
+                            <option>12:00 PM</option>
+                          </select>
+                          <div *ngIf="submitted && availabilityForm.controls.startTime.errors"
+                               class="error">
+                            <div
+                              *ngIf="submitted && availabilityForm.controls.startTime.errors.required">
+                              Please select start time.
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-sm-6">
+                        <label class="time-info-bl">End time</label>
+                        <div class="select-style">
+                          <select class="form-control select" formControlName="endTime">
+                            <option selected value="">Select end time</option>
+                            <option>05:00 PM</option>
+                            <option>08:00 PM</option>
+                          </select>
+                          <div *ngIf="submitted && availabilityForm.controls.endTime.errors"
+                               class="error">
+                            <div
+                              *ngIf="submitted && availabilityForm.controls.endTime.errors.required">
+                              Please select end time.
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-12">
+                  <label>Lunch Time</label>
+                  <div class="form-group">
+                    <div class="row">
+                      <div class="col-sm-6">
+                        <label class="time-info-bl">Start time</label>
+                        <div class="select-style">
+                          <select class="form-control select" formControlName="breakStartTime">
+                            <option selected value="">Select start time</option>
+                            <option>12:00 PM</option>
+                            <option>01:00 PM</option>
+                            <option>02:00 PM</option>
+                            <option>03:00 PM</option>
+                          </select>
+                          <div *ngIf="submitted && availabilityForm.controls.breakStartTime.errors"
+                               class="error">
+                            <div
+                              *ngIf="submitted && availabilityForm.controls.breakStartTime.errors.required">
+                              Please select break start time.
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-sm-6">
+                        <label class="time-info-bl">End time</label>
+                        <div class="select-style">
+                          <select class="form-control select" formControlName="breakEndTime">
+                            <option selected value="">Select end time</option>
+                            <option>01:00 PM</option>
+                            <option>02:00 PM</option>
+                            <option>03:00 PM</option>
+                            <option>04:00 PM</option>
+                          </select>
+                          <div *ngIf="submitted && availabilityForm.controls.breakEndTime.errors"
+                               class="error">
+                            <div
+                              *ngIf="submitted && availabilityForm.controls.breakEndTime.errors.required">
+                              Please select break end time.
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-12 text-center">
+                  <div class="form-group btn_block">
+                    <a (click)="onSubmit()" class="btn btn-white btn-150"
+                       href="javascript:void(0);">Save</a>
+                    <a (click)="onDiscard()"
+                       class="btn btn-white btn-150 delete-btn" href="javascript:void(0);"
+                    >Discard</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>

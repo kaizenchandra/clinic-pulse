@@ -1,0 +1,105 @@
+<app-patient-banner-section></app-patient-banner-section>
+<section class="white-bg myAppointment">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <h2 class="sectionHeading">My Appointments</h2>
+      </div>
+      <div class="col-md-12">
+        <div class="outer-tab">
+          <!-- Nav tabs -->
+          <ul class="nav nav-tabs" role="tablist">
+            <li (click)="getAppointment('UA')" class="active"><a aria-controls="home" aria-label="Upcomming appointment" data-toggle="tab"
+                                                                 href="#home" role="tab">Upcoming
+              Appointment</a></li>
+            <li (click)="pastAppointment('PA')"><a aria-controls="home" aria-label="Past appointment" data-toggle="tab" href="#home"
+                                                   role="tab">Past Appointment</a></li>
+          </ul>
+          <!-- Tab panes -->
+          <div class="tab-content">
+            <div class="tab-pane active" id="home" role="tabpanel">
+              <div *ngFor="let appointment of appointments" class="flexRow">
+                <div class="flexCol col-1">
+                  <div class="userimg-box"><img alt="" class="img-circle" src="{{appointment.doctor.imagePath}}"/></div>
+                </div>
+                <div class="flexCol col-2">
+                  <h6>Dr. {{ appointment.doctor.firstName }} {{ appointment.doctor.lastName }}</h6>
+                  <span class="dept">{{ appointment.doctor.speciality }}</span>
+                  <div class="address"><i class="fa fa-map-marker"></i> {{ appointment.address.addressLine1 }}</div>
+                  <p>{{ appointment.address.addressLine2 }}</p>
+                  <div class="time"><i class="fa fa-calendar"></i>{{ appointment.appointmentDate }}
+                    - {{ appointment.appoinmentTime }}
+                  </div>
+                </div>
+                <div *ngIf="appointmentType == 'PA'" class="flexCol col-3">
+                  <star-rating (rate)="onRate($event, appointment.eAppointmentId)" checkedcolor="gold" readonly="{{appointment.rating > 0? 'true' : 'false'}}" size="40px"
+                               totalstars="5" uncheckedcolor="gray"
+                               value="{{appointment.rating}}"></star-rating>
+                  <p *ngIf="appointment.feedback != ''">{{ appointment.feedback }}</p>
+                  <a (click)="getAppointmentId(appointment.eAppointmentId)" *ngIf="appointment.feedback == ''" class="btn btn-blue"
+                     data-target="#feedbackModal" data-toggle="modal"
+                     href="javascript:void(0);">Leave Feedback</a>
+                </div>
+              </div>
+              <div *ngIf="appointments.length == 0" class="flexRow">
+                <div class="flexCol">
+                  <h4 style="text-align: center;">No Appointments Available</h4>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" id="feedbackModal" role="dialog"
+     tabindex="-1">
+  <div class="modal-dialog modal-lg doctor-details-popup" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title text-center" id="exampleModalLabel">Feedback Modal</h4>
+        <button aria-label="Close" class="close" data-dismiss="modal" type="button">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <form (ngSubmit)="onSubmit()" [formGroup]="feedbackForm">
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-sm-12">
+              <label>Feedback</label>
+            </div>
+            <div class="col-sm-12">
+              <div class="form-group">
+                <input formControlName="feedback" placeholder="Enter feedback"
+                       type="text">
+                <div *ngIf="submitted && feedbackForm.controls.feedback.errors"
+                     class="error">
+                  <div
+                    *ngIf="submitted && feedbackForm.controls.feedback.errors.required">
+                    Please enter your feedback.
+                  </div>
+                  <div *ngIf="submitted && feedbackForm.controls.feedback.errors.maxlength">
+                    Feedback should not max than 150 characters.
+                  </div>
+                  <div
+                    *ngIf="!feedbackForm.controls.feedback.errors.required && feedbackForm.controls.feedback.hasError('whitespace')">
+                    Please enter your feedback.
+                  </div>
+                  <div *ngIf="submitted && feedbackForm.controls.feedback.errors.pattern">
+                    Please enter characters without space at start or end.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-dismiss="modal" type="button">Close</button>
+          <button class="btn btn-primary" type="submit">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

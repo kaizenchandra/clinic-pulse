@@ -1,0 +1,60 @@
+<app-appointment-banner-section></app-appointment-banner-section>
+<section class="gray-bg appoinment-page">
+  <div class="container clearfix">
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="blue-border-box clearfix">
+          <form (ngSubmit)="cancelAppoinment()" [formGroup]="cancelAppoinmentForm">
+            <div class="thankyou-block text-center book-an-appointment clearfix">
+              <div class="cancellation-block">
+                <h2>What's the reason for your cancellation?</h2>
+                <div>
+                  <div class="col-sm-12 gender-block">
+                    <div class="radio radio-info radio-inline">
+                      <input (click)="checkFalse()" formControlName="purpose" id="inlineRadio1"
+                             type="radio" value="Provider cancelled or rescheduled ">
+                      <label for="inlineRadio1"> Provider cancelled or rescheduled </label>
+                    </div>
+                  </div>
+                  <div class="col-sm-12 gender-block">
+                    <div class="radio radio-info radio-inline">
+                      <input (click)="checkFalse()" formControlName="purpose" id="inlineRadio2"
+                             type="radio" value="I can no longer make this time">
+                      <label for="inlineRadio2"> I can no longer make this time </label>
+                    </div>
+                  </div>
+                  <div class="col-sm-12 gender-block">
+                    <div class="radio radio-info radio-inline">
+                      <input (click)="checkTrue()" formControlName="purpose" id="inlineRadio3" type="radio"
+                             value="other">
+                      <label for="inlineRadio3">other</label>
+                    </div>
+                  </div>
+                </div>
+                <div *ngIf="check" class="col-sm-12">
+                  <div class="form-group">
+                    <label>Enter reason for cancellation</label>
+                    <input formControlName="otherReason" placeholder="Enter Reason" type="text"/>
+                  </div>
+                </div>
+                <div *ngIf="submitted && cancelAppoinmentForm.controls.purpose.errors" class="error">
+                  <div *ngIf="submitted && cancelAppoinmentForm.controls.purpose.errors.required">
+                    Please select cancellation reason.
+                  </div>
+                </div>
+                <div *ngIf="submitted && cancelAppoinmentForm.value.otherReason == '' && check" class="error">
+                  Please enter cancellation reason.
+                </div>
+              </div>
+              <div class="col-sm-12">
+                <div class="form-group btn_block review-block">
+                  <input class="btn btn-blue" type="submit" value="Cancel the appointment">
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

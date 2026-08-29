@@ -1,0 +1,22 @@
+<app-appointment-banner-section></app-appointment-banner-section>
+<section class="gray-bg appoinment-page">
+  <div class="container clearfix">
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="blue-border-box clearfix">
+          <div class="thankyou-block text-center book-an-appointment clearfix">
+            <h2>Your appoinment is Booked (or Pending)</h2>
+            <h3>You are scheduled with Dr. {{ doctorFirstName }} {{ doctorLastName }} on {{ date }} at {{ time }}</h3>
+            <div class="col-sm-12 text-center">
+              <div class="form-group btn_block review-block">
+                <input (click)="addEvent()" class="btn btn-blue login-page" value="Add to calendar">
+                <!-- <input type="submit" class="btn btn-blue border-none-btn" value="Change"> -->
+                <input (click)="cancelAppointment()" class="btn btn-blue login-page" value="Cancel">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

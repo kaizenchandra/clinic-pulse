@@ -1,0 +1,20 @@
+<ul>
+  <div *ngFor="let appointment of doctorTime.appointments">
+    <div *ngIf="appointment.address.isPrimary == true">
+      <div *ngFor=" let slot of appointment.slots">
+        <div *ngIf="(date | slice: 0:16) == slot.date">
+          <div *ngFor="let time of slot.slot_times | slice: 0 :length">
+            <li (click)="bookAppointment(time, doctorTime, slot.date)"><a [style.background-color]="time.status == 'booked' ? 'red' : '' "
+                                                                          aria-label="start time"
+                                                                          data-placement="top"
+                                                                          data-toggle="tooltip" href="javascript:void(0);"
+                                                                          title="{{time.status}}">{{ time.startTime }}</a>
+            </li>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- <li *ngIf="length <= 3"><a href="javascript:void(0);" aria-label="more" (click)="showData($event, doctorTime, date)">More</a></li> -->
+  <li *ngIf="length <= 3"><a (click)="doctorInfo(doctorTime)" aria-label="more" href="javascript:void(0);">More</a></li>
+</ul>

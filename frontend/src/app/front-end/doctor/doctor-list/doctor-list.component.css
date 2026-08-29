@@ -1,0 +1,31 @@
+agm-map {
+  height: 800px;
+}
+
+/*.marker-block{}*/
+.flexMapRow {
+  padding: 5px 0;
+}
+
+.userMapimg-box {
+  padding-right: 15px;
+}
+
+.userMapimg-box img {
+  width: 100px;
+}
+
+.flexMapCol h6 {
+  font-size: 15px;
+}
+
+.deptMap {
+  font-size: 14px;
+  line-height: 23px;
+}
+
+.addressMap {
+  font-size: 12px;
+  line-height: 18px;
+  margin-bottom: 5px;
+}

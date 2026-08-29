@@ -1,0 +1,12 @@
+.app-calendar {
+  margin: 0 auto;
+  max-width: 1200px;
+}
+
+.fc-event-container.fc-content {
+  cursor: pointer !important;
+}
+
+.modal-header .close {
+  margin-top: -21px;
+}

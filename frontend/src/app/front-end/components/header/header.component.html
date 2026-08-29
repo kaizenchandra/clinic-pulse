@@ -1,0 +1,59 @@
+<header class="header-section">
+  <a aria-label="mobile-logo" href="javascript:void(0);" id="mobile-menu"><img
+    alt="" src="assets/front-end/images/mobile-menu.png"></a>
+  <div class="container">
+    <a aria-label="home route label" class="pull-left header-left" href="javascript:void(0);" routerLink="/home">
+      <img alt="logo-image" src="assets/front-end/images/logo.png"/>
+    </a>
+    <nav class="pull-right header-right text-right">
+      <a aria-label="close menu" href="javascript:void(0);" id="close-menu"><img
+        alt="close image" src="assets/front-end/images/cross-out.png"/></a>
+      <div class="any-question">
+        <a aria-label="phone" class="phone-icon" href="javascript:void(0);"><i class="fa fa-phone"></i></a>
+        <div class="tel-block">
+          <p>Any Question</p>
+          <a aria-label="home page number label" href="javascript: void(0);">12388448800</a>
+        </div>
+      </div>
+      <ul *ngIf="isLoggedIn | async as isLoggedIn" class="headerListing">
+        <li><a href="javascript:void(0);" routerLink="/home"><i class="fa fa-home"></i> Home</a></li>
+        <li class="header-links">
+          <a *ngIf="authService.doctorDetails" aria-label="header personal info" href="javascript:void(0);"
+             routerLink="/doctor/home">Personal Info</a>
+          <a *ngIf="authService.doctorDetails" aria-label="view Calendar" href="javascript:void(0);"
+             routerLink="/doctor/appointment/view">View Calendar</a>
+          <a *ngIf="authService.doctorDetails" aria-label="Availability" href="javascript:void(0);"
+             routerLink="/doctor/availability/add">Availability</a>
+          <a *ngIf="authService.patientDetails" aria-label="Appointments" href="javascript:void(0);"
+             routerLink="/patient/home">Appointments</a>
+          <a *ngIf="authService.patientDetails" aria-label="Profile" href="javascript:void(0);"
+             routerLink="/patient/profile"> Profile</a>
+        </li>
+        <!-- <li class="notifications-block"><a href="javascript:void(0);" aria-label="notification"><i class="fa fa-bell"></i> <span class="notification">2</span></a>
+        </li> -->
+        <li class="dropdown logedIn desktop-view">
+          <a *ngIf="authService.patientDetails" aria-expanded="false" aria-haspopup="true" class="dropdown-toggle" data-toggle="dropdown"
+             href="#" name="user" role="button">
+            <img alt=""
+                 src="{{authService.patientDetails.profile.imagePath}}"/>{{ authService.patientDetails.profile.firstName }} {{ authService.patientDetails.profile.lastName }}
+            <i class="fa fa-angle-down"></i></a>
+          <a *ngIf="authService.doctorDetails" aria-expanded="false" aria-haspopup="true" class="dropdown-toggle" data-toggle="dropdown"
+             href="#" name="user" role="button">
+            <img alt=""
+                 src="{{authService.doctorDetails.imagePath}}"/>{{ authService.doctorDetails.firstName }} {{ authService.doctorDetails.lastName }} <i
+            class="fa fa-angle-down"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="javascript:void(0);" routerLink="/change-password">Change password</a></li>
+            <li><a (click)="onLogout()" href="javascript:void(0);">Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="login-btn">
+        <a *ngIf="showLogout" class="btn default-btn" href="javascript:void(0);" routerLink="/login"><i
+          class="fa fa-user"></i>Login</a>
+        <a *ngIf="showLogout" class="btn default-btn" href="javascript:void(0);" routerLink="/register"><i
+          class="fa fa-pencil-square-o"></i>Register</a>
+      </div>
+    </nav>
+  </div>
+</header>
