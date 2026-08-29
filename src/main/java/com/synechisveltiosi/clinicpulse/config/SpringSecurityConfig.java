@@ -38,6 +38,7 @@ public class SpringSecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .authenticationProvider(daoAuthenticationProvider)
                 .authorizeHttpRequests(authorize -> authorize
+                        .requestMatchers("/api/v1/verifications/**").authenticated()
                         .requestMatchers(HttpMethod.POST, "/api/v1/appointments/*/payments").authenticated()
                         .requestMatchers(
                                 "/public/**",

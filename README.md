@@ -10,10 +10,14 @@ Requirements: Java 21, Maven, Docker and Docker Compose.
 
 ```bash
 cp .env.example .env
-docker compose up -d postgres
+docker compose up -d
 mvn clean verify
 mvn spring-boot:run
 ```
+
+Mailpit captures development email over SMTP at `localhost:1025`. Open its inbox at
+<http://localhost:8025>. It requires no username, password, or TLS. Override `MAIL_PORT` or `MAIL_UI_PORT` in `.env`
+if either host port is already in use.
 
 The sandbox gateway returns `PENDING`. Sign sandbox callbacks with HMAC-SHA256 over `<unix-timestamp>.<exact-body>`
 using `PAYMENT_WEBHOOK_SECRETS`, and send the hex digest in `X-Webhook-Signature`. The timestamp goes in

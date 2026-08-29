@@ -32,6 +32,10 @@
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-mail</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-security</artifactId>
         </dependency>
         <dependency>
@@ -150,6 +154,8 @@
                     <testIncludes>
                         <testInclude>**/payment/**/*.java</testInclude>
                         <testInclude>**/service/DoctorSearchServiceTest.java</testInclude>
+                        <testInclude>**/service/VerificationServiceTest.java</testInclude>
+                        <testInclude>**/service/EmailServiceTest.java</testInclude>
                     </testIncludes>
                     <annotationProcessorPaths>
                         <path>

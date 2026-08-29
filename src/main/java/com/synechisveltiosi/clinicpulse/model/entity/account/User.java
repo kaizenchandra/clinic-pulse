@@ -34,6 +34,17 @@ public class User implements UserDetails, Serializable {
     @Column(nullable = false, unique = true)
     private String email;
 
+    @Column(length = 16, unique = true)
+    private String mobileNumber;
+
+    @Builder.Default
+    @Column(nullable = false)
+    private boolean emailVerified = false;
+
+    @Builder.Default
+    @Column(nullable = false)
+    private boolean mobileVerified = false;
+
     @Column(nullable = false)
     private String password;
 

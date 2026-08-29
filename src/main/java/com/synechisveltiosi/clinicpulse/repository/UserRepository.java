@@ -9,6 +9,7 @@ import java.util.UUID;
 
 @Repository
 public interface UserRepository extends JpaRepository<User, UUID> {
+    boolean existsByMobileNumberAndUuidNot(String mobileNumber, UUID uuid);
 
     Optional<User> findByUsername(String username);
 
